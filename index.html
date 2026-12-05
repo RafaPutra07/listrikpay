@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id" data-ui-style="dark-saas-glow" data-bs-theme="dark" data-runtime="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e19">
+<title>ListrikPay</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* UI STYLE: Dark SaaS Glow — restrained violet, operational dashboard. */
+:root {
+  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --brand: #8250df;
+  --brand-hover: #7140ce;
+  --brand-rgb: 130,80,223;
+  --surface-0: #100e19;
+  --surface-1: #1b1729;
+  --surface-2: #252036;
+  --sidebar-bg: #151121;
+  --text-primary: #f5f2fb;
+  --text-secondary: #b2a9c4;
+  --text-tertiary: #a49cb7;
+  --border-default: #342b45;
+  --accent: #c4a7ff;
+  --success: #68dfa9;
+  --danger: #ff9bb6;
+  --warning: #ffd18c;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-1: 0 2px 8px #08061030;
+  --shadow-2: 0 14px 40px #08061050;
+  --ring: 0 0 0 3px rgba(var(--brand-rgb),.35);
+  --sidebar-w: 244px;
+  --topbar-h: 70px;
+  --content-max: 1320px;
+  --duration: 180ms;
+  color-scheme: dark;
+}
+html[data-bs-theme=light] {
+  --surface-0: #f5f2fa;
+  --surface-1: #ffffff;
+  --surface-2: #eee8f8;
+  --sidebar-bg: #ffffff;
+  --text-primary: #261c38;
+  --text-secondary: #62546f;
+  --text-tertiary: #70637f;
+  --border-default: #e2d8ef;
+  --accent: #6936b4;
+  --success: #126b48;
+  --danger: #a82551;
+  --warning: #855005;
+  --shadow-1: 0 2px 8px #50326a10;
+  --shadow-2: 0 14px 40px #50326a18;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface-0);
+  color: var(--text-primary);
+  font: 14px/1.55 var(--font-ui);
+  --bs-body-color: var(--text-primary);
+  --bs-body-bg: var(--surface-0);
+  --bs-border-color: var(--border-default);
+  --bs-primary-rgb: var(--brand-rgb);
+}
+button,input,select,textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1,h2,h3,p { margin: 0; }
+h1 { font-size: clamp(25px,3vw,32px); font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+h2 { font-size: 17px; font-weight: 750; letter-spacing: -.025em; }
+h3 { font-size: 15px; font-weight: 700; }
+small,.muted { color: var(--text-secondary); }
+.num { font-variant-numeric: tabular-nums; }
+.ico { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius-sm); min-height: 43px; padding: 9px 15px; font-weight: 650; font-size: 13px; color: var(--text-primary); border: 1px solid var(--border-default); background: var(--surface-1); transition: background var(--duration),transform var(--duration); }
+.btn:hover { background: var(--surface-2); color: var(--text-primary); transform: translateY(-1px); }
+.btn-primary,.btn-primary:hover,.btn-primary:active { background: var(--brand-hover); border-color: var(--brand-hover); color: white; }
+.btn-primary:hover { background: #6735be; }
+.btn-danger-soft { color: var(--danger); }
+.btn-icon { width: 43px; padding: 0; }
+.btn-small { min-height: 35px; padding: 6px 10px; font-size: 12px; }
+.btn:focus-visible { box-shadow: var(--ring); }
+.field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.field label,.field-label { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.form-control,.form-select { display: block; width: 100%; min-height: 44px; min-width: 0; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background-color: var(--surface-0); color: var(--text-primary); padding: 10px 12px; }
+.form-control:focus,.form-select:focus { border-color: var(--brand); box-shadow: var(--ring); background: var(--surface-0); color: var(--text-primary); }
+.form-control::placeholder { color: var(--text-tertiary); }
+textarea.form-control { min-height: 84px; resize: vertical; }
+.check { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.check input { width: 18px; height: 18px; accent-color: var(--brand); flex-shrink: 0; margin-top: 2px; }
+.stack { display: grid; gap: 16px; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+.span2 { grid-column: 1/-1; }
+.card { min-width: 0; background: var(--surface-1); border: 1px solid var(--border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-1); padding: 22px; color: var(--text-primary); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.card-head p { margin-top: 4px; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.page-head p { margin-top: 7px; }
+.eyebrow { font-size: 10px; letter-spacing: .13em; font-weight: 800; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.app-shell { display: grid; grid-template-columns: var(--sidebar-w) minmax(0,1fr); min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 24px; background: var(--sidebar-bg); border-right: 1px solid var(--border-default); padding: 24px 16px; overflow: auto; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(145deg,#a17af8,#6936c7); color: white; box-shadow: 0 5px 20px #8250df55; }
+.brand-mark .ico { width: 25px; height: 25px; }
+.brand strong { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.04em; line-height: 1.2; }
+.brand small { display: block; font-size: 10px; margin-top: 3px; }
+.nav-group { display: grid; gap: 6px; }
+.nav-caption { font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--text-tertiary); padding: 0 12px; margin-bottom: 4px; }
+.nav-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 45px; padding: 10px 12px; text-align: left; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--text-secondary); font-weight: 600; }
+.nav-link:hover { color: var(--text-primary); background: var(--surface-2); }
+.nav-link.active { color: var(--accent); background: var(--surface-2); border-color: var(--border-default); box-shadow: inset 3px 0 var(--brand); }
+.sidebar-footer { margin-top: auto; display: grid; gap: 12px; }
+.version { font-size: 10px; color: var(--text-tertiary); letter-spacing: .045em; padding: 8px 5px; }
+.main { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 20; min-height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px; background: var(--sidebar-bg); border-bottom: 1px solid var(--border-default); }
+.topbar .brand { display: none; }
+.top-actions,.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile { display: flex; gap: 9px; align-items: center; min-width: 0; }
+.avatar { width: 38px; height: 38px; display: grid; place-items: center; flex-shrink: 0; border-radius: 12px; color: var(--accent); background: var(--surface-2); font-weight: 800; }
+.profile strong { max-width: 155px; overflow: hidden; text-overflow: ellipsis; display: block; white-space: nowrap; font-size: 12px; }
+.profile small { display: block; font-size: 10px; }
+.content { max-width: var(--content-max); margin: 0 auto; padding: 28px; min-width: 0; }
+.route-enter { animation: route-in .2s ease-out both; }
+@keyframes route-in { from { opacity: .6; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.mobile-nav,.mobile-menu { display: none; }
+.kpis { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; margin-bottom: 18px; }
+.kpi { padding: 19px; gap: 8px; display: flex; flex-direction: column; }
+.kpi-icon { width: 39px; height: 39px; display: grid; place-items: center; color: var(--accent); background: var(--surface-2); border-radius: 12px; }
+.kpi-label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+.kpi-value { font-weight: 800; font-size: clamp(18px,2vw,26px); letter-spacing: -.045em; overflow-wrap: anywhere; line-height: 1.2; }
+.kpi small { font-size: 11px; }
+.hero-action { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-radius: var(--radius-md); margin-bottom: 18px; padding: 23px; background: linear-gradient(115deg,#6634ba,#8250df 80%,#9561e8); color: white; overflow: hidden; position: relative; }
+.hero-action h2 { font-size: 21px; }
+.hero-action p { color: #f1e8ff; font-size: 13px; margin-top: 4px; }
+.hero-action .btn { color: #3a1a70; background: white; border-color: white; flex-shrink: 0; }
+.hero-action .ico { width: 25px; height: 25px; }
+.hero-copy { display: flex; align-items: center; gap: 14px; }
+.two-col { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 18px; }
+.chart-bars { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: end; height: 185px; gap: 11px; padding: 8px 0 0; }
+.bar-item { display: grid; grid-template-rows: 20px 125px 24px; gap: 4px; min-width: 0; text-align: center; font-size: 11px; color: var(--text-secondary); }
+.bar-track { display: flex; align-items: end; justify-content: center; background: var(--surface-0); border-radius: 8px; }
+.bar { width: 75%; min-height: 2px; background: linear-gradient(0deg,#6937c2,#b99afc); border-radius: 6px 6px 3px 3px; }
+.breakdown { display: grid; gap: 16px; margin-top: 10px; }
+.meter-track { height: 8px; border-radius: 8px; background: var(--surface-2); overflow: hidden; }
+.meter-fill { height: 100%; background: var(--brand); border-radius: 8px; }
+.line-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.activity { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-default); min-width: 0; }
+.activity:last-child { border-bottom: 0; }
+.activity-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.activity-copy strong { display: block; }
+.activity-copy small { font-size: 11px; }
+.activity-amount { text-align: right; font-weight: 700; }
+.toolbar { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.toolbar .field { flex: 1 1 170px; }
+.toolbar .field.search { flex: 2 1 220px; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.data-table th { text-transform: uppercase; font-size: 10px; letter-spacing: .06em; color: var(--text-secondary); padding: 13px 10px; border-bottom: 1px solid var(--border-default); white-space: nowrap; }
+.data-table td { padding: 14px 10px; border-bottom: 1px solid var(--border-default); vertical-align: middle; overflow-wrap: anywhere; }
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover { background: var(--surface-2); }
+.data-table td:first-child { max-width: 250px; }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--success); background: color-mix(in srgb,var(--success) 10%,transparent); white-space: nowrap; }
+.status.inactive { color: var(--danger); background: color-mix(in srgb,var(--danger) 10%,transparent); }
+.pagination-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.empty { text-align: center; padding: 34px 12px; display: grid; justify-items: center; gap: 10px; }
+.empty .ico { width: 38px; height: 38px; color: var(--accent); }
+.receipt-layout { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.85fr); gap: 20px; align-items: start; }
+.preview-card { position: sticky; top: calc(var(--topbar-h) + 18px); }
+.paper-stage { background: #dcd8e8; border-radius: 12px; padding: 24px 10px; display: flex; justify-content: center; overflow: auto; }
+.paper { box-sizing: border-box; width: 58mm; max-width: 100%; padding: 3mm; color: #111; background: white; font-family: ui-monospace,monospace; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; box-shadow: 0 7px 18px #2b194526; }
+.paper h3 { font: bold 15px/1.3 ui-monospace,monospace; text-align: center; }
+.paper .center { text-align: center; }
+.paper img { display: block; margin: 0 auto 7px; max-width: 30mm; max-height: 18mm; object-fit: contain; filter: grayscale(1); }
+.paper hr { border: 0; border-top: 1px dashed #111; opacity: 1; margin: 8px 0; }
+.paper-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 7px; margin: 3px 0; }
+.paper-line span:last-child { text-align: right; max-width: 60%; }
+.paper-total { font-weight: 800; font-size: 12px; }
+.paper-notice { font-size: 9px; text-align: center; margin-top: 6px; }
+.total-box { border: 1px solid var(--border-default); background: var(--surface-2); border-radius: var(--radius-sm); padding: 18px; }
+.total-box strong { display: block; font-size: 28px; color: var(--accent); overflow-wrap: anywhere; letter-spacing: -.04em; }
+.notice { padding: 12px 14px; border: 1px solid var(--border-default); background: var(--surface-2); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-secondary); }
+.error { border-color: var(--danger); color: var(--danger); }
+.modal-root { position: fixed; inset: 0; background: #090611bb; z-index: 100; display: grid; place-items: center; padding: 16px; backdrop-filter: blur(4px); }
+.modal-root[hidden] { display: none; }
+.modal-panel { width: min(620px,100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--surface-1); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-2); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+.toast-root { position: fixed; right: 18px; top: 18px; z-index: 150; width: min(370px,calc(100% - 36px)); pointer-events: none; display: grid; gap: 8px; }
+.toast-msg { display: flex; gap: 10px; padding: 14px; border: 1px solid var(--border-default); border-radius: 12px; background: var(--surface-1); color: var(--text-primary); box-shadow: var(--shadow-2); animation: route-in .2s; }
+.toast-msg .ico { color: var(--success); }
+.toast-msg.error .ico { color: var(--danger); }
+.skeleton { background: linear-gradient(100deg,var(--surface-1) 30%,var(--surface-2) 50%,var(--surface-1) 70%); background-size: 200% 100%; animation: shimmer 1.4s infinite; height: 140px; border-radius: var(--radius-md); border: 1px solid var(--border-default); }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.spinner { display: inline-block; width: 17px; height: 17px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.login-layout { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 15%,#8250df22,transparent 60%),var(--surface-0); }
+.login-card { width: min(430px,100%); padding: 32px; }
+.login-card .brand { margin-bottom: 25px; }
+.login-card h1 { font-size: 26px; }
+.login-card .intro { margin: 8px 0 22px; }
+.password-wrap { position: relative; }
+.password-wrap input { padding-right: 85px; }
+.password-wrap button { position: absolute; right: 5px; top: 5px; min-height: 34px; }
+.footer-note { text-align: center; font-size: 10px; letter-spacing: .09em; color: var(--text-tertiary); padding: 24px 0 0; }
+#print-area { display: none; }
+@media(max-width:1200px) {
+  .kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .two-col { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:980px) {
+  .app-shell { display: block; }
+  .sidebar { display: none; }
+  .topbar { min-height: 62px; padding: 10px 18px; }
+  .topbar .brand { display: flex; }
+  .breadcrumb-text { display: none; }
+  .mobile-menu { display: inline-flex; }
+  .content { padding: 22px 18px calc(94px + env(safe-area-inset-bottom)); }
+  .mobile-nav { position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 2px; background: var(--sidebar-bg); border-top: 1px solid var(--border-default); padding: 7px 5px calc(7px + env(safe-area-inset-bottom)); }
+  .mobile-nav button { min-width: 0; display: grid; justify-items: center; gap: 4px; border: 0; border-radius: 9px; padding: 7px 2px; background: transparent; color: var(--text-secondary); font-size: 10px; }
+  .mobile-nav button.active { background: var(--surface-2); color: var(--accent); }
+  .receipt-layout { grid-template-columns: 1fr; }
+  .preview-card { position: static; }
+}
+@media(max-width:600px) {
+  .profile { display: none; }
+  .topbar { padding: 9px 12px; }
+  .topbar .brand strong { font-size: 17px; }
+  .topbar .brand-mark { width: 36px; height: 36px; }
+  .topbar .brand small { display: none; }
+  .content { padding: 18px 12px calc(94px + env(safe-area-inset-bottom)); }
+  .page-head { align-items: stretch; flex-direction: column; margin-bottom: 18px; }
+  .card { padding: 15px; }
+  .kpis { gap: 9px; }
+  .kpi { padding: 13px; }
+  .kpi-value { font-size: clamp(17px,4.6vw,23px); }
+  .kpi-icon { width: 33px; height: 33px; }
+  .hero-action { padding: 17px; flex-wrap: wrap; }
+  .hero-action .btn { width: 100%; }
+  .form-grid { grid-template-columns: 1fr; }
+  .toolbar .field { flex-basis: 100%; }
+  .toolbar .btn { flex: 1; }
+  .data-table,.data-table tbody,.data-table tr,.data-table td { display: block; width: 100%; max-width: none!important; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .data-table tr { border: 1px solid var(--border-default); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; background: var(--surface-0); }
+  .data-table td { display: flex; align-items: center; justify-content: space-between; text-align: right; gap: 12px; padding: 9px 0; }
+  .data-table td:before { content: attr(data-label); font-size: 11px; text-align: left; color: var(--text-secondary); font-weight: 600; flex-shrink: 0; }
+  .data-table td .actions { justify-content: end; }
+  .modal-panel { padding: 16px; }
+  .login-card { padding: 23px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration: .01ms!important; transition-duration: .01ms!important; scroll-behavior: auto!important; }
+}
+@media print {
+  @page { size: 58mm auto; margin: 0; }
+  html,body { margin: 0!important; padding: 0!important; background: white!important; }
+  #app,#modal-root,#toast-root { display: none!important; }
+  #print-area { display: block!important; width: 58mm; margin: 0; }
+  #print-area .paper { width: 58mm; max-width: none; box-shadow: none; }
+}
+
+/* PERFORMANCE V1.1 — preserve layout while dynamic sections hydrate. */
+[data-dynamic]{display:contents}
+.sync-indicator{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;color:var(--text-secondary);font-weight:600}
+.sync-indicator::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success);flex:none}
+.sync-indicator[data-state="pending"]::before{background:var(--accent);animation:lp-pulse 1.3s ease-in-out infinite}
+.sync-indicator[data-state="stale"]::before,.sync-indicator[data-state="offline"]::before{background:var(--warning)}
+@keyframes lp-pulse{50%{opacity:.35}}
+.sk-line{display:block;height:12px;border-radius:6px;background:linear-gradient(100deg,var(--surface-2) 25%,var(--border-default) 50%,var(--surface-2) 75%);background-size:220% 100%;animation:shimmer 1.6s linear infinite}
+.sk-value{height:29px;width:75%;margin:5px 0}
+.sk-hint{width:55%;height:9px}
+.sk-table{display:grid;gap:0;min-height:220px}
+.sk-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:18px;align-items:center;border-bottom:1px solid var(--border-default);padding:18px 0;min-height:58px}
+.sk-row:last-child{border:0}
+.sk-chart{height:180px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:16px 6px 8px}
+.sk-chart .sk-line{width:12%;border-radius:7px 7px 2px 2px}
+.sk-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sk-form .sk-line{height:44px}
+.skeleton-hydrate{animation:lp-hydrate .16s ease-out both}
+@keyframes lp-hydrate{from{opacity:.65}to{opacity:1}}
+@media(max-width:700px){.sync-indicator{font-size:10px}.sync-indicator span{max-width:88px;overflow:hidden;text-overflow:ellipsis}.sk-row{grid-template-columns:1fr 1fr;gap:12px;padding:14px;border:1px solid var(--border-default);border-radius:12px;margin:5px 0}.sk-form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sk-line,.sync-indicator::before,.skeleton-hydrate{animation:none!important}}
+@media print{.sync-indicator{display:none!important}}
+
+@media screen {
+.nav-link,.mobile-nav button{transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease;touch-action:manipulation}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn[aria-busy="true"]{cursor:progress;opacity:.75}
+.btn-danger-soft:hover{color:var(--danger);border-color:var(--danger)}
+.modal-panel{animation:lp-modal-in 150ms cubic-bezier(.2,.7,.3,1) both}
+@keyframes lp-modal-in{from{opacity:.8;transform:translateY(5px) scale(.99)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.modal-panel{animation:none!important}.btn:active:not(:disabled){transform:none}}
+}
+
+/* V1.5 — Violet Studio: crisp surfaces and motion tied to actual UI state. */
+@media screen {
+:root{--radius-md:19px;--radius-lg:25px;--duration:160ms;--motion-ease:cubic-bezier(.2,.75,.25,1);--shadow-1:0 2px 5px #0806101c;--shadow-2:0 15px 45px #08061044}
+html[data-bs-theme=light]{--shadow-1:0 2px 8px #50326a09;--shadow-2:0 12px 32px #50326a15}
+body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.app-shell{background:radial-gradient(ellipse at 85% 0%,rgba(var(--brand-rgb),.075),transparent 42%),var(--surface-0)}
+.sidebar{padding:25px 16px;gap:28px}
+.sidebar .brand{padding:0 5px}
+.nav-link{position:relative;min-height:48px;border-radius:12px;box-shadow:none!important}
+.nav-link.active{background:color-mix(in srgb,var(--brand) 17%,var(--surface-1));border-color:color-mix(in srgb,var(--brand) 35%,var(--border-default))}
+.nav-link.active:before{content:'';position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:3px;background:var(--accent)}
+.topbar{background:var(--sidebar-bg);isolation:isolate;overflow:clip}
+.topbar:after{content:'';position:absolute;bottom:-1px;left:0;width:28%;height:2px;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:translateX(-110%)}
+.topbar:has(.sync-indicator[data-state=pending]):after{opacity:1;animation:lp-progress 1.25s linear .16s infinite backwards}
+@keyframes lp-progress{from{transform:translateX(-110%)}to{transform:translateX(365%)}}
+.content{padding-top:30px}
+.page-head{margin-bottom:22px;align-items:flex-end}
+.page-head .eyebrow{letter-spacing:.115em;font-size:10px}
+.page-head h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em}
+.card{border-color:color-mix(in srgb,var(--border-default) 82%,transparent);box-shadow:var(--shadow-1)}
+.kpi{position:relative;overflow:hidden;min-height:148px;justify-content:space-between;gap:9px}
+.kpi:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--brand),transparent 70%);opacity:.55;pointer-events:none}
+.kpi-icon{border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);background:color-mix(in srgb,var(--brand) 13%,var(--surface-1))}
+.kpi-value{letter-spacing:-.045em}
+.hero-action{padding:24px;border:1px solid #a887ec55;box-shadow:0 9px 24px -15px #8250df99;background:linear-gradient(112deg,#57309f,#7742d3 70%,#8755dc)}
+.hero-action:before{content:'';position:absolute;right:15%;top:-90px;width:210px;height:210px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 25px #ffffff0c,0 0 0 50px #ffffff09;pointer-events:none}
+.hero-action>*{position:relative}
+.btn,.nav-link,.mobile-nav button{touch-action:manipulation;transition:transform 120ms var(--motion-ease),background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,color 160ms ease;position:relative}
+.btn{overflow:hidden;isolation:isolate}
+.btn-primary{box-shadow:0 5px 12px -7px #8250dfaa;background:linear-gradient(145deg,#8355df,#7040c7);border-color:#8855d8}
+.btn-primary:hover{background:linear-gradient(145deg,#9265e8,#7848cf);border-color:#a77cf5}
+.btn-primary:disabled{background:var(--brand-hover)}
+.btn:active:not(:disabled),.nav-link:active:not(:disabled),.mobile-nav button:active:not(:disabled){transform:scale(.965);filter:brightness(1.06)}
+.press-wave{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;pointer-events:none;border-radius:50%;background:currentColor;opacity:0;z-index:-1;animation:lp-wave 320ms ease-out both}
+@keyframes lp-wave{from{opacity:.19;transform:scale(.3)}to{opacity:0;transform:scale(9)}}
+.btn[aria-busy=true]{cursor:progress;opacity:.8}
+.btn[aria-busy=true]:after{content:'';position:absolute;right:5px;top:5px;width:8px;height:8px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear .18s infinite backwards}
+.form-control,.form-select{transition:box-shadow 150ms ease,border-color 150ms ease;}
+.form-control:hover,.form-select:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border-default))}
+.form-control:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(var(--brand-rgb),.2)}
+.login-layout{background:radial-gradient(ellipse at 50% 15%,rgba(var(--brand-rgb),.15),transparent 55%),var(--surface-0)}
+.login-card{border-radius:24px;box-shadow:var(--shadow-2);animation:lp-login 230ms var(--motion-ease) both}
+@keyframes lp-login{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:none}}
+.login-card .brand{margin-bottom:28px}
+.login-card .btn-primary{min-height:48px}
+.restore-card{text-align:center;justify-items:center;display:grid;gap:14px}
+.restore-card .brand{margin:0 0 8px}
+.restore-card .btn{width:100%}
+.restore-card .spinner{color:var(--accent)}
+.data-table tbody tr{transition:background-color 120ms ease}
+.modal-panel{border-radius:22px;animation:lp-modal-in 190ms var(--motion-ease) both}
+@keyframes lp-modal-in{from{opacity:.8;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
+.toast-msg{border-radius:15px;animation:lp-toast 200ms var(--motion-ease) both}
+@keyframes lp-toast{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+/* Keep placeholders visible immediately; delay shimmer to avoid a flash on quick responses. */
+.sk-line,.skeleton{animation-delay:160ms;animation-fill-mode:backwards;animation-duration:1.7s}
+.sk-line{background:linear-gradient(100deg,var(--surface-2) 26%,color-mix(in srgb,var(--border-default) 80%,var(--surface-2)) 50%,var(--surface-2) 74%);background-size:220% 100%}
+[data-dynamic][aria-busy=true] .kpi{min-height:148px}
+.sk-table{min-height:0}
+.sync-indicator[data-state=pending]::before{animation-delay:180ms}
+@media(hover:hover) and (pointer:fine){.btn:hover:not(:disabled){transform:translateY(-1px)}.nav-link:hover:not(:disabled){border-color:var(--border-default)}}
+@media(max-width:980px){.mobile-nav{gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #08061015}.mobile-nav button{min-height:49px;border-radius:12px}.mobile-nav button.active .ico{color:var(--accent)}.mobile-nav button.active{background:color-mix(in srgb,var(--brand) 16%,var(--surface-1))}}
+@media(max-width:600px){.toast-root{top:auto;bottom:calc(82px + env(safe-area-inset-bottom));right:12px;width:calc(100% - 24px)}.content{padding-top:20px}.page-head{align-items:stretch}.kpi,[data-dynamic][aria-busy=true] .kpi{min-height:131px}.hero-action{padding:19px}.login-card{padding:25px}.card{border-radius:16px}.data-table tr{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.btn,.nav-link,.mobile-nav button{transition:none!important;transform:none!important}.press-wave,.topbar:after,.btn[aria-busy=true]:after{display:none!important}.login-card,.modal-panel,.toast-msg,.sk-line,.skeleton{animation:none!important}}
+}
+
+
+/* V1.5.2 — authentication workspace, desktop split and compact mobile. */
+@media screen {
+.auth-layout{padding:clamp(16px,4vw,52px);background:radial-gradient(ellipse at 12% 15%,rgba(var(--brand-rgb),.15),transparent 48%),var(--surface-0)}
+.auth-wrap{width:min(1020px,100%);min-height:600px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-default);border-radius:30px;overflow:hidden;background:var(--surface-1);box-shadow:0 24px 70px #08061033;animation:lp-login 230ms var(--motion-ease) both}
+.auth-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:38px 40px;background:radial-gradient(ellipse at 65% 75%,#8c5aeb55,transparent 62%),linear-gradient(150deg,#25164a,#4a278b 65%,#5e32a4);color:#fff}
+.auth-visual:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(135deg,transparent,#000)}
+.auth-brand .brand strong{color:#fff}.auth-brand .brand small{color:#e0d4f7}.auth-brand .brand-mark{background:#ffffff20;box-shadow:none;border:1px solid #ffffff44}
+.auth-kicker{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.13em;font-weight:750;color:#e5d9ff}.auth-kicker>span{width:7px;height:7px;border-radius:50%;background:#c5a9ff;box-shadow:0 0 10px #c5a9ff}
+.auth-visual-copy h2{font-size:clamp(30px,4vw,45px);line-height:1.13;letter-spacing:-.055em;margin:15px 0 12px;font-weight:800;color:white}.auth-visual-copy h2 em{font-style:normal;color:#d8c4ff}.auth-visual-copy p{max-width:305px;color:#e0d4f7;font-size:14px;line-height:1.7}
+.auth-art{height:204px;position:relative;display:grid;place-items:center;margin-top:24px;isolation:isolate}.auth-orbit{position:absolute;z-index:-1;border:1px solid #ffffff25;border-radius:50%;width:210px;height:210px;transform:rotate(-18deg) scaleX(1.5)}.orbit-two{width:260px;height:260px;opacity:.6}
+.auth-art-receipt{width:150px;padding:16px;display:grid;gap:9px;background:#f8f4ff;color:#6f44c3;border-radius:14px;box-shadow:0 16px 35px #12072670;transform:rotate(-8deg);position:relative}.auth-art-mark{width:30px;height:30px;border-radius:9px;background:#e8dcff;display:grid;place-items:center}.auth-art-mark .ico{width:19px;height:19px}.art-line{height:6px;width:36px;border-radius:5px;background:#c9b3ec}.art-long{width:82%}.art-short{width:48%;background:#ddd2ee}.art-dash{border-top:1px dashed #c1aedb}.art-row{display:flex;justify-content:space-between;align-items:center}.art-row .art-line:last-child{width:25px;background:#ded4ef}.art-check{width:23px;height:23px;border-radius:50%;background:#e6d9ff;display:grid;place-items:center}.art-check .ico{width:15px;height:15px}.auth-art-chip{position:absolute;right:1%;bottom:24px;display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid #ffffff35;border-radius:12px;background:#6340a5;color:#fff;box-shadow:0 8px 20px #24114366;font-size:12px;font-weight:700}.auth-art-chip .ico{width:17px;height:17px;color:#e0caff}
+.auth-visual-foot{display:flex;align-items:center;gap:8px;color:#dfd2f8;font-size:11px}.auth-visual-foot .ico{width:16px;height:16px}
+.auth-content{min-width:0;padding:38px clamp(28px,5vw,66px) 24px;display:flex;flex-direction:column;justify-content:center;position:relative}.auth-inner{width:100%;max-width:390px;margin:auto; padding:20px 0 28px}.auth-mobile-brand{display:none}.auth-heading{margin-bottom:28px}.auth-heading .eyebrow{margin-bottom:12px}.auth-heading h1{font-size:clamp(29px,3.5vw,39px);letter-spacing:-.055em;margin-bottom:10px}.auth-heading p{font-size:13px;line-height:1.7}.auth-form{gap:19px}.auth-form .field label{font-size:12px;margin-bottom:2px}.auth-input{position:relative}.auth-input>.ico{position:absolute;top:50%;left:14px;transform:translateY(-50%);width:17px;height:17px;color:var(--text-tertiary);pointer-events:none}.auth-input .form-control{padding-left:42px;min-height:53px;border-radius:13px;font-size:14px}.auth-input.password-wrap input{padding-right:85px}.auth-input.password-wrap button{top:8px;right:8px;min-height:36px;border-color:transparent;background:transparent;color:var(--accent)}.auth-form .btn-primary{min-height:53px;border-radius:13px;font-size:14px;font-weight:750}.auth-submit{justify-content:space-between;padding-inline:17px;margin-top:4px}.auth-submit:active:not(:disabled){transform:scale(.975)}
+.auth-session-note{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.6;color:var(--text-secondary);margin-top:22px}.auth-session-note .ico{width:15px;height:15px;margin-top:1px;color:var(--accent)}.auth-footer{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border-default);padding-top:15px;color:var(--text-tertiary);font-size:10px;letter-spacing:.04em}
+.auth-restore{display:grid;gap:12px;color:var(--text-secondary);font-size:12px}.auth-restore-track{height:5px;background:var(--surface-2);overflow:hidden;border-radius:10px;position:relative}.auth-restore-track:after{content:'';position:absolute;inset:0 auto 0 0;width:38%;background:var(--brand);border-radius:10px;animation:auth-slide 1.1s ease-in-out .16s infinite backwards}@keyframes auth-slide{0%{transform:translateX(-100%)}100%{transform:translateX(365%)}}
+@media(max-width:760px){.auth-layout{padding:18px;min-height:100dvh;align-items:center}.auth-wrap{display:block;max-width:450px;min-height:0;border-radius:25px}.auth-visual{display:none}.auth-content{padding:30px 26px 20px}.auth-mobile-brand{display:block;margin-bottom:10px}.auth-inner{max-width:none;padding:23px 0 24px}.auth-heading{margin-bottom:24px}.auth-heading h1{font-size:32px}.auth-footer{padding-top:14px}.auth-form .form-control{font-size:16px}}
+@media(max-width:370px){.auth-layout{padding:12px}.auth-content{padding:23px 18px 16px}.auth-heading h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.auth-wrap,.auth-restore-track:after{animation:none!important}.auth-restore-track:after{width:100%;opacity:.55}.auth-submit{transition:none!important;transform:none!important}}
+}
+
+
+/* V1.5.4 — mobile viewport hardening. Screen only; receipt printing is unchanged. */
+@media screen {
+  html, body, #app { width: 100%; max-width: 100%; min-width: 0; margin: 0; }
+  html { background: var(--surface-0); }
+  .auth-layout {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; max-width: 100%; min-width: 0;
+    min-height: 100vh; min-height: 100dvh;
+  }
+  .auth-wrap { flex: 0 0 auto; width: 100%; max-width: 1020px; min-width: 0;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .auth-content, .auth-inner, .auth-form, .auth-form .field, .auth-input,
+  .auth-form .stack, .auth-form .form-control { min-width: 0; max-width: 100%; }
+  .auth-form, .auth-form .stack { grid-template-columns: minmax(0,1fr); }
+  .auth-heading, .auth-session-note, .auth-footer, .auth-form .notice {
+    overflow-wrap: anywhere;
+  }
+  .auth-footer > span { min-width: 0; }
+  .auth-footer > span:last-child { flex: 0 0 auto; }
+  .auth-mobile-brand .brand-mark { flex: 0 0 auto; }
+  .auth-submit { width: 100%; min-width: 0; white-space: normal; }
+  .auth-submit .spinner { flex: 0 0 auto; }
+  .auth-input.password-wrap button { white-space: nowrap; }
+  @media (max-width: 820px) {
+    .auth-layout { padding: 16px max(16px, env(safe-area-inset-right))
+      16px max(16px, env(safe-area-inset-left)); }
+    .auth-wrap { display: block; max-width: 440px; min-height: 0; border-radius: 22px; }
+    .auth-visual { display: none; }
+    .auth-content { width: 100%; padding: 25px clamp(17px, 5vw, 24px) 18px; }
+    .auth-mobile-brand { display: block; margin-bottom: 0; }
+    .auth-inner { width: 100%; max-width: 100%; padding: 22px 0 18px; }
+    .auth-heading { margin-bottom: 21px; }
+    .auth-heading h1 { font-size: clamp(25px, 7.4vw, 32px); line-height: 1.16; }
+    .auth-heading .eyebrow { margin-bottom: 9px; }
+    .auth-heading p { font-size: 13px; line-height: 1.6; }
+    .auth-form { gap: 15px; }
+    .auth-form .form-control { font-size: 16px; min-height: 50px; }
+    .auth-input > .ico { left: 12px; }
+    .auth-input .form-control { padding-left: 38px; }
+    .auth-input.password-wrap input { padding-right: 84px; }
+    .auth-input.password-wrap button { top: 50%; right: 5px; min-height: 44px;
+      padding: 4px 7px; transform: translateY(-50%); font-size: 12px; }
+    .auth-form .btn-primary { min-height: 50px; }
+    .auth-session-note { margin-top: 17px; }
+    .auth-footer { padding-top: 13px; font-size: 9px; }
+  }
+  @media (max-width: 370px) {
+    .auth-layout { padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right)); }
+    .auth-content { padding: 21px 17px 15px; }
+    .auth-inner { padding: 19px 0 16px; }
+  }
+  @media (max-width: 820px) and (max-height: 620px) {
+    .auth-layout { justify-content: flex-start; }
+    .auth-content { padding-top: 18px; }
+    .auth-inner { padding-top: 16px; }
+  }
+  /* Keep non-login mobile navigation and long content inside their own bounds. */
+  @media (max-width: 600px) {
+    .app-shell, .main, .content, .topbar { min-width: 0; max-width: 100%; }
+    .topbar .brand { min-width: 0; gap: 7px; }
+    .topbar .brand-mark { flex: 0 0 auto; }
+    .top-actions { min-width: 0; justify-content: flex-end; flex-wrap: nowrap; gap: 5px; }
+    .top-actions .btn-icon { flex-shrink: 0; }
+    .topbar .sync-indicator { min-width: 0; }
+    .topbar .sync-indicator span { white-space: nowrap; }
+    .modal-root { grid-template-columns: minmax(0,1fr); }
+    .modal-panel { min-width: 0; max-width: 100%; }
+    .receipt-layout { grid-template-columns: minmax(0,1fr); }
+    .data-table td { min-width: 0; flex-wrap: wrap; }
+    .mobile-nav button span { max-width: 100%; overflow-wrap: anywhere; }
+  }
+  @media (max-width: 370px) {
+    .topbar { gap: 6px; padding-inline: 9px; }
+    .top-actions .btn-icon { width: 36px; min-height: 40px; }
+    .topbar .sync-indicator span { max-width: 49px; }
+    .topbar .brand strong { font-size: 15px; }
+    .mobile-nav button { font-size: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .auth-input.password-wrap button { transform: translateY(-50%) !important; }
+  }
+}
+
+
+/* V1.5.5 — native mobile authentication, no floating card or fixed-height clipping. */
+@media screen and (max-width: 600px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body, #app { min-height: 100%; background: var(--surface-0); }
+  .auth-layout {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    align-items: center; width: 100%; min-height: 100vh; min-height: 100dvh;
+    padding: 0; background: radial-gradient(ellipse at 12% 0%,rgba(var(--brand-rgb),.16),transparent 50%),var(--surface-0);
+  }
+  .auth-wrap {
+    display: flex; flex-direction: column; flex: 1 0 auto;
+    width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh;
+    border: 0; border-radius: 0; box-shadow: none; background: transparent;
+    overflow: visible; animation: none;
+  }
+  .auth-content {
+    display: flex; flex: 1 0 auto; flex-direction: column; justify-content: flex-start;
+    width: 100%; min-width: 0;
+    padding: max(26px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+  }
+  .auth-mobile-brand { display: block; margin: 0; }
+  .auth-mobile-brand .brand { gap: 11px; }
+  .auth-mobile-brand .brand-mark { width: 42px; height: 42px; }
+  .auth-inner { flex: 0 0 auto; width: 100%; max-width: none; margin: 0; padding: clamp(26px,6vh,46px) 0 24px; }
+  .auth-heading { margin-bottom: 25px; }
+  .auth-heading .eyebrow { font-size: 10px; margin-bottom: 10px; }
+  .auth-heading h1 { font-size: clamp(27px,7.5vw,33px); line-height: 1.16; margin-bottom: 9px; }
+  .auth-heading p { font-size: 13px; line-height: 1.6; }
+  .auth-form { gap: 17px; }
+  .auth-form .field label { font-size: 12px; }
+  .auth-form .form-control { min-height: 52px; font-size: 16px; }
+  .auth-form .btn-primary { min-height: 52px; }
+  .auth-input.password-wrap button { min-height: 44px; }
+  .auth-session-note { margin-top: 17px; font-size: 11px; }
+  .auth-footer { margin-top: auto; padding-top: 14px; font-size: 10px; }
+}
+@media screen and (max-width: 370px) {
+  .auth-content { padding-inline: 19px; }
+  .auth-inner { padding-top: 27px; padding-bottom: 18px; }
+  .auth-heading { margin-bottom: 20px; }
+  .auth-form { gap: 14px; }
+  .auth-footer { font-size: 9px; }
+}
+@media screen and (max-width: 600px) and (max-height: 620px) {
+  .auth-content { padding-top: 18px; padding-bottom: 14px; }
+  .auth-inner { padding-top: 22px; padding-bottom: 18px; }
+  .auth-heading { margin-bottom: 18px; }
+  .auth-form { gap: 13px; }
+  .auth-session-note { margin-top: 13px; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root" class="modal-root" hidden></div>
+<div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+<div id="print-area" aria-hidden="true"></div>
+<!-- Bootstrap CSS 5.3.0 is retained; the native JS router and modal do not require the bundle. -->
+<script>
+'use strict';
+// CLIENT_CONFIG, FORMATTERS AND STATE
+const CONFIG = { version:'1.5.6', pageSize:20, timeout:45000, maxAmount:1000000000 };
+const defaults = {businessName:'ListrikPay',businessAddress:'',businessPhone:'',receiptHeader:'STRUK PEMBAYARAN LISTRIK',receiptFooter:'Terima kasih atas pembayaran Anda.',logo:'',defaultAdminFee:2500,theme:'dark',showTariff:true,showPower:true,showReference:true};
+const routes = [
+  ['dashboard','Dashboard','dashboard','Beranda'],
+  ['customers','Data Pelanggan','users','Pelanggan'],
+  ['create','Buat Struk','printer','Cetak'],
+  ['history','Riwayat Struk','history','Riwayat'],
+  ['reports','Laporan','chart','Laporan'],
+  ['settings','Pengaturan','settings','Setelan']
+];
+const $ = (id) => document.getElementById(id);
+const E = (v) => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp'+Number(n||0).toLocaleString('id-ID');
+const today = () => {const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;};
+const monthNow = () => today().slice(0,7);
+const monthLabel = p => /^\d{4}-\d{2}$/.test(p||'') ? new Date(p+'-01T00:00:00Z').toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'}) : 'Semua periode';
+const makeKey = () => (globalThis.crypto?.randomUUID?.() || ('req_'+Date.now()+'_'+Math.random().toString(36).slice(2)));
+const paths={zap:'<path d="m13 2-9 12h7l-1 8 10-12h-7l1-8z"/>',dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',users:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m2-18a4 4 0 0 1 0 8m4 10v-2a5 5 0 0 0-3-5"/>',printer:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',receipt:'<path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM8 8h8m-8 4h8m-8 4h4"/>',history:'<path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5m4-1v5l3 2"/>',chart:'<path d="M3 3v18h18M8 16v-5m5 5V6m5 10v-8"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m12 2 2 3 3-1 2 3-1 3 3 2-3 2 1 3-2 3-3-1-2 3-2-3-3 1-2-3 1-3-3-2 3-2-1-3 2-3 3 1z"/>',moon:'<path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M21 10h-5a3 3 0 0 0 0 6h5m-5-3h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',logout:'<path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>',arrow:'<path d="M5 12h14m-7-7 7 7-7 7"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',check:'<path d="m5 12 4 4L19 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>'};
+paths.trash='<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>';
+const I = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${paths[n]||paths.info}</svg>`;
+// Direct GitHub Pages transport. No credentials embedded.
+const API_URL = 'https://script.google.com/macros/s/AKfycbziAksBs7YDkAE_5bSKVMp4T8C7qK34s5ax844IJkyT_KRzgg4GQdh62yFbTuQr6gMB/exec';
+function configuredApi(){try{const u=new URL(API_URL);return u.protocol==='https:'&&u.hostname==='script.google.com'&&!u.username&&!u.password&&/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash;}catch{return false;}}
+const RuntimeDetector = {mode:configuredApi()&&location.protocol==='https:'?'github':'unknown'};
+document.documentElement.dataset.runtime = RuntimeDetector.mode;
+const S = { token:'',user:null,settings:{...defaults},route:'dashboard',navEpoch:0, filters:{dashboard:{period:monthNow()},customers:{search:'',status:'ACTIVE',page:1},history:{search:'',status:'ALL',period:'',page:1},reports:{period:monthNow(),page:1}},draft:null,selectedCustomer:null,modalReturn:null,busy:false, modalData:null };
+// Keep the session in this tab across reloads, never store a password.
+// Retain the old token key for compatibility with an existing logged-in tab.
+const storage = {
+ key:'lp.session',routeKey:'lp.github.route.v152',
+ get(){try{return sessionStorage.getItem(this.key)||'';}catch{return '';}},
+ set(v){try{if(v){sessionStorage.setItem(this.key,v);return sessionStorage.getItem(this.key)===v;}sessionStorage.removeItem(this.key);sessionStorage.removeItem(this.routeKey);return true;}catch{return false;}},
+ getRoute(){try{const route=sessionStorage.getItem(this.routeKey);return routes.some(r=>r[0]===route)?route:'dashboard';}catch{return 'dashboard';}},
+ setRoute(route){try{if(S.token&&routes.some(r=>r[0]===route))sessionStorage.setItem(this.routeKey,route);}catch{}}
+};
+function authRejected(code,action){return ['SESSION_EXPIRED','UNAUTHENTICATED'].includes(code)||(code==='FORBIDDEN'&&['app.bootstrap','auth.me'].includes(action));}
+function validUser(user){return !!user&&typeof user.id==='string'&&user.role==='ADMIN';}
+function setTheme(v){document.documentElement.dataset.bsTheme=v==='light'?'light':'dark';}
+function toast(message,error=false){const el=document.createElement('div');el.className='toast-msg'+(error?' error':'');el.innerHTML=I(error?'info':'check')+`<span>${E(message)}</span>`;$('toast-root').append(el);setTimeout(()=>el.remove(),5000);}
+function showError(form,error){let box=form.querySelector('[data-form-error]');if(box){box.textContent=error.message||String(error);box.hidden=false;}else toast(error.message||String(error),true);}
+function clearError(form){let box=form.querySelector('[data-form-error]');if(box){box.textContent='';box.hidden=true;}}
+function errBox(){return '<div class="notice error" data-form-error role="alert" hidden></div>';}
+function btn(label,action,icon='',cls='',attrs=''){return `<button type="button" class="btn ${cls}" data-action="${E(action)}" ${attrs}>${icon?I(icon):''}${E(label)}</button>`;}
+function idAttr(id){return `data-id="${E(id)}"`;}
+function routeAttr(route){return `data-route="${E(route)}"`;}
+function field(label,name,value='',type='text',attrs=''){return `<div class="field"><label for="f-${E(name)}">${E(label)}</label><input class="form-control" id="f-${E(name)}" name="${E(name)}" type="${type}" value="${E(value)}" ${attrs}></div>`;}
+function selectField(label,name,value,options,attrs=''){return `<div class="field"><label for="f-${E(name)}">${E(label)}</label><select class="form-select" id="f-${E(name)}" name="${E(name)}" ${attrs}>${options.map(([v,t])=>`<option value="${E(v)}" ${String(v)===String(value)?'selected':''}>${E(t)}</option>`).join('')}</select></div>`;}
+function textArea(label,name,value,max){return `<div class="field span2"><label for="f-${E(name)}">${E(label)}</label><textarea class="form-control" id="f-${E(name)}" name="${E(name)}" maxlength="${max}">${E(value)}</textarea></div>`;}
+function checkbox(label,name,checked){return `<label class="check"><input type="checkbox" name="${E(name)}" ${checked?'checked':''}><span>${E(label)}</span></label>`;}
+const brand=()=>`<div class="brand"><span class="brand-mark">${I('zap')}</span><div><strong>ListrikPay</strong><small>PAYMENT MANAGEMENT</small></div></div>`;
+const empty=(title,msg,action='')=>`<div class="empty">${I('receipt')}<h3>${E(title)}</h3><p class="muted">${E(msg)}</p>${action}</div>`;
+const head=(title,sub,action='')=>`<div class="page-head"><div><div class="eyebrow">ListrikPay / ${E(title)}</div><h1>${E(title)}</h1><p class="muted">${E(sub)}</p></div>${action}</div>`;
+const status=(v)=>`<span class="status ${['VOID','ARCHIVED'].includes(v)?'inactive':''}">${E(({PAID:'Lunas tercatat',VOID:'Batal',ACTIVE:'Aktif',ARCHIVED:'Diarsipkan'})[v]||v)}</span>`;
+const amountAttrs='required min="0" max="1000000000" step="1" inputmode="numeric"';
+function formValues(f){return Object.fromEntries(new FormData(f).entries());}
+function formBusy(f,on){f.querySelectorAll('button[type=submit]').forEach(b=>{if(on){b.dataset.label=b.innerHTML;b.innerHTML='<span class="spinner" aria-hidden="true"></span> Memproses…';b.disabled=true;}else{b.innerHTML=b.dataset.label||'Simpan';b.disabled=false;}});}
+// API CLIENT, AUTH AND SESSION GUARD
+const ApiClient = {
+  async request(action,payload={}){
+    const token=S.token,started=performance.now();let result;
+    if(RuntimeDetector.mode!=='github')throw new Error('Alamat API belum dikonfigurasi.');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),CONFIG.timeout);
+    try{
+      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,payload,sessionToken:token}),credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal});
+      if(!response.ok){
+        let message='Server belum dapat dihubungi. Coba kembali.';
+        let code='NETWORK';
+        try{const body=await response.json();if(typeof body.message==='string')message=body.message;if(typeof body.code==='string')code=body.code;}catch{}
+        throw Object.assign(new Error(message),{code});
+      }
+      try{result=await response.json();}catch{throw Object.assign(new Error('Server tidak mengembalikan respons API JSON. Periksa deployment Apps Script dan izin aksesnya.'),{code:'NETWORK'});}
+    }catch(e){if(token===S.token&&authRejected(e.code,action)&&!['auth.login','auth.changePassword'].includes(action))resetAuth('Sesi berakhir atau akses ditolak. Silakan masuk kembali.');if(e.name==='AbortError')throw Object.assign(new Error('Permintaan melewati batas waktu. Periksa riwayat sebelum mengulang transaksi.'),{code:'TIMEOUT'});if(e.code)throw e;throw Object.assign(new Error('Koneksi Apps Script gagal. Pastikan Kode.gs terbaru sudah di-deploy, akses web app sesuai, dan browser mengizinkan respons lintas domain. Jika sedang menyimpan transaksi, periksa riwayat sebelum mengulang.'),{code:'NETWORK'});}
+    finally{clearTimeout(timer);}
+    if(token!==S.token)throw Object.assign(new Error('Permintaan sesi lama diabaikan.'),{code:'SUPERSEDED'});
+    if(!result||typeof result.success!=='boolean')throw new Error('Respons server tidak valid.');
+    PerformanceLog.add(action,performance.now()-started,result.meta);
+    if(!result.success){
+      const error=Object.assign(new Error(result.message||'Permintaan gagal.'),{code:result.code,fields:result.errors});
+      if(authRejected(result.code,action)&&!['auth.login','auth.changePassword'].includes(action))resetAuth('Sesi berakhir atau akses ditolak. Silakan masuk kembali.');
+      if(result.code==='PASSWORD_CHANGE_REQUIRED'&&S.user){DataCache.clear();Prefetch.stop();S.user.mustChangePassword=true;renderPasswordGate();}
+      throw error;
+    }
+    return result.data;
+  }
+};
+const PerformanceLog={samples:[],add(action,ms,meta){this.samples.push({action,roundTripMs:Math.round(ms),serverMs:meta?.serverMs??null,cache:meta?.cache??'—'});if(this.samples.length>80)this.samples.shift();},clear(){this.samples=[];}};
+// Optional local developer diagnostic: no payload, identity, or session credentials.
+window.ListrikPayPerformance=()=>PerformanceLog.samples.map(r=>({...r}));
+const CACHE_RULES={
+ 'dashboard.get':{ttl:30000,domains:['customers','transactions']},
+ 'customers.list':{ttl:60000,domains:['customers']},
+ 'transactions.list':{ttl:20000,domains:['transactions']},
+ 'reports.get':{ttl:30000,domains:['transactions']},
+ 'settings.get':{ttl:120000,domains:['settings']}
+};
+const WRITE_DOMAINS={'customers.save':['customers'],'customers.status':['customers'],'transactions.create':['transactions'],'transactions.void':['transactions'],'settings.save':['settings']};
+const DataCache={
+ entries:new Map(),inflight:new Map(),versions:{customers:0,transactions:0,settings:0},session:0,
+ key(action,p){return JSON.stringify([action,Object.keys(p||{}).sort().map(k=>[k,p[k]])]);},
+ stamp(action){return [this.session,...(CACHE_RULES[action]?.domains||[]).map(k=>this.versions[k])].join(':');},
+ clear(){this.session++;this.entries.clear();this.inflight.clear();this.versions={customers:0,transactions:0,settings:0};},
+ peek(action,p){const entry=this.entries.get(this.key(action,p));if(!entry||entry.stamp!==this.stamp(action))return null;if(Date.now()-entry.at>300000){this.entries.delete(this.key(action,p));return null;}return {...entry,fresh:Date.now()-entry.at<CACHE_RULES[action].ttl};},
+ put(action,p,data,stamp=this.stamp(action)){
+   if(!CACHE_RULES[action]||stamp!==this.stamp(action)||!S.token)return;
+   const key=this.key(action,p);this.entries.delete(key);this.entries.set(key,{action,data,at:Date.now(),stamp});
+   while(this.entries.size>60)this.entries.delete(this.entries.keys().next().value);
+ },
+ invalidate(domains){domains.forEach(k=>this.versions[k]++);for(const [k,v] of this.entries)if(CACHE_RULES[v.action].domains.some(d=>domains.includes(d)))this.entries.delete(k);},
+ async get(action,p={},force=false){
+   if(!CACHE_RULES[action])return ApiClient.request(action,p);
+   const found=this.peek(action,p);if(found?.fresh&&!force)return found.data;
+   const stamp=this.stamp(action),key=this.key(action,p)+'|'+stamp;
+   if(this.inflight.has(key))return this.inflight.get(key);
+   const promise=(async()=>{
+     let data;
+     // A transient write collision is retried once; never retry a mutation.
+     try{data=await ApiClient.request(action,p);}catch(e){if(e.code!=='BUSY'||stamp!==this.stamp(action)||!S.token)throw e;await new Promise(r=>setTimeout(r,350));if(stamp!==this.stamp(action)||!S.token)throw Object.assign(new Error('Data telah berubah.'),{code:'SUPERSEDED'});data=await ApiClient.request(action,p);}
+     if(stamp!==this.stamp(action))throw Object.assign(new Error('Data telah berubah.'),{code:'SUPERSEDED'});
+     this.put(action,p,data,stamp);return data;
+   })();
+   this.inflight.set(key,promise);
+   try{return await promise;}finally{if(this.inflight.get(key)===promise)this.inflight.delete(key);}
+ }
+};
+async function api(a,p={}){
+  const domains=WRITE_DOMAINS[a];
+  if(!domains)return ApiClient.request(a,p);
+  const session=DataCache.session;
+  try{const data=await ApiClient.request(a,p);if(session===DataCache.session){DataCache.invalidate(domains);if(a==='settings.save')DataCache.put('settings.get',{},data);}return data;}
+  catch(e){if(session===DataCache.session)DataCache.invalidate(domains);throw e;}
+}
+function setSync(state,text){const el=$('sync-indicator');if(!el)return;el.dataset.state=state;el.querySelector('span').textContent=text;el.title=text;}
+function routeRequest(route){
+  if(route==='dashboard')return ['dashboard.get',{...S.filters.dashboard}];
+  if(route==='customers')return ['customers.list',{...S.filters.customers,pageSize:CONFIG.pageSize}];
+  if(route==='history')return ['transactions.list',{...S.filters.history,pageSize:CONFIG.pageSize}];
+  if(route==='reports')return ['reports.get',{...S.filters.reports,pageSize:CONFIG.pageSize}];
+  if(route==='settings')return ['settings.get',{}];return null;
+}
+const Prefetch={timer:null,running:false,generation:0,
+ stop(){clearTimeout(this.timer);this.timer=null;this.generation++;},
+ schedule(){if(this.timer||this.running||S.bootstrapPromise||!S.token||document.hidden)return;this.timer=setTimeout(()=>{this.timer=null;this.run();},700);},
+ async run(){if(this.running||!S.token||document.hidden||navigator.onLine===false||S.busy||!S.settingsReady)return;this.running=true;const generation=this.generation,session=DataCache.session;
+   try{for(const route of ['customers','history','reports']){
+     if(generation!==this.generation||session!==DataCache.session||document.hidden||S.busy||!S.token)break;
+     const [a,p]=routeRequest(route);if(route===S.route||DataCache.peek(a,p))continue;
+     try{await DataCache.get(a,p);}catch(e){if(['UNAUTHENTICATED','SESSION_EXPIRED','FORBIDDEN','SUPERSEDED'].includes(e.code))break;}
+   }}finally{this.running=false;}
+ }
+};
+S.settingsReady=false;S.bootstrapPromise=null;S.syncTimer=null;S.searchTimer=null;S.lastSync=0;S.routeLoading=0;
+function resetAuth(message=''){
+  S.navEpoch++;S.token='';S.user=null;S.draft=null;S.selectedCustomer=null;S.busy=false;S.settingsReady=false;S.bootstrapPromise=null;S.lastSync=0;S.routeLoading=0;
+  clearTimeout(S.searchTimer);clearInterval(S.syncTimer);S.syncTimer=null;Prefetch.stop();DataCache.clear();PerformanceLog.clear();
+  S.filters={dashboard:{period:monthNow()},customers:{search:'',status:'ACTIVE',page:1},history:{search:'',status:'ALL',period:'',page:1},reports:{period:monthNow(),page:1}};
+  storage.set('');closeModal();$('print-area').innerHTML='';S.settings={...defaults};setTheme('dark');renderLogin();if(message)toast(message,true);
+}
+function applySettings(data){S.settings=data;S.settingsReady=true;setTheme(data.theme);if($('theme-button'))$('theme-button').innerHTML=I(data.theme==='dark'?'sun':'moon');}
+function bootstrapArgs(){return {period:monthNow(),includeLists:true};}
+function bootstrapStamps(){return Object.fromEntries(Object.keys(CACHE_RULES).map(a=>[a,DataCache.stamp(a)]));}
+function storeBootstrap(result,p,stamps){
+  if(result.user?.mustChangePassword)return;
+  if(result.settings){DataCache.put('settings.get',{},result.settings,stamps['settings.get']);if(stamps['settings.get']===DataCache.stamp('settings.get'))applySettings(result.settings);}
+  if(result.dashboard)DataCache.put('dashboard.get',{period:p.period},result.dashboard,stamps['dashboard.get']);
+  const batch=result.preloaded;
+  if(batch){
+    DataCache.put('customers.list',{search:'',status:'ACTIVE',page:1,pageSize:CONFIG.pageSize},batch.customers,stamps['customers.list']);
+    DataCache.put('transactions.list',{search:'',status:'ALL',period:'',page:1,pageSize:CONFIG.pageSize},batch.history,stamps['transactions.list']);
+    DataCache.put('reports.get',{period:p.period,page:1,pageSize:CONFIG.pageSize},batch.reports,stamps['reports.get']);
+  }
+}
+function beginBootstrap(){
+  if(S.bootstrapPromise)return S.bootstrapPromise;
+  const session=DataCache.session,p=bootstrapArgs(),stamps=bootstrapStamps();
+  const task=(async()=>{
+    let result;
+    try{result=await ApiClient.request('app.bootstrap',p);}catch(e){if(e.code!=='NOT_FOUND')throw e;const [settings,dashboard]=await Promise.all([ApiClient.request('settings.get'),ApiClient.request('dashboard.get',{period:p.period})]);result={settings,dashboard};}
+    if(session!==DataCache.session||!S.token)throw Object.assign(new Error('Sesi telah berubah.'),{code:'SUPERSEDED'});
+    storeBootstrap(result,p,stamps);return result;
+  })();
+  S.bootstrapPromise=task;
+  task.then(()=>{if(S.bootstrapPromise===task)S.bootstrapPromise=null;Prefetch.schedule();},()=>{if(S.bootstrapPromise===task)S.bootstrapPromise=null;});
+  return task;
+}
+async function ensureSettings(){if(S.settingsReady&&DataCache.peek('settings.get',{})?.fresh)return;if(S.bootstrapPromise)await S.bootstrapPromise;if(!S.settingsReady||!DataCache.peek('settings.get',{})?.fresh){const data=await DataCache.get('settings.get',{});applySettings(data);}if(!S.settingsReady)throw new Error('Pengaturan belum tersedia. Coba kembali.');}
+function enterApp(route='dashboard'){
+  if(S.user?.mustChangePassword){renderPasswordGate();return;}
+  S.route=routes.some(r=>r[0]===route)?route:'dashboard';storage.setRoute(S.route);shell();if(!S.settingsReady||!DataCache.peek('dashboard.get',S.filters.dashboard)?.fresh)beginBootstrap();void loadRoute();
+  clearInterval(S.syncTimer);S.syncTimer=setInterval(()=>{if(!document.hidden&&navigator.onLine!==false&&!S.busy&&S.token&&['dashboard','customers','history','reports'].includes(S.route))void loadRoute({background:true,force:true});},60000);
+}
+// AUTH UI — a single signature violet panel with a simple receipt motif.
+function authFrame(content){return `<main class="login-layout auth-layout"><div class="auth-wrap"><aside class="auth-visual" aria-label="Tentang ListrikPay"><div class="auth-brand">${brand()}</div><div class="auth-visual-copy"><span class="auth-kicker"><span></span> RUANG KERJA DIGITAL</span><h2>Kelola listrik,<br><em>lebih praktis.</em></h2><p>Pelanggan, pembayaran, dan struk dalam satu ruang kerja yang rapi.</p><div class="auth-art" aria-hidden="true"><div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div><div class="auth-art-receipt"><span class="auth-art-mark">${I('zap')}</span><div class="art-line art-long"></div><div class="art-line art-short"></div><div class="art-dash"></div><div class="art-row"><div class="art-line"></div><div class="art-line"></div></div><div class="art-row"><div class="art-line"></div><div class="art-line"></div></div><div class="art-dash"></div><div class="art-row"><div class="art-line"></div><span class="art-check">${I('check')}</span></div></div><div class="auth-art-chip">${I('receipt')} <span>Struk digital</span></div></div></div><div class="auth-visual-foot">${I('lock')} <span>Akses khusus administrator</span></div></aside><section class="auth-content" aria-label="Autentikasi ListrikPay"><div class="auth-mobile-brand">${brand()}</div><div class="auth-inner">${content}</div><div class="auth-footer"><span>DEVELOPER RAFA PUTRA</span><span>v${CONFIG.version}</span></div></section></div></main>`;}
+function renderLogin(){
+  $('app').innerHTML=authFrame(`<div class="auth-heading"><div class="eyebrow">PORTAL ADMINISTRATOR</div><h1>Selamat datang.</h1><p class="muted">Masuk ke akun untuk melanjutkan ke ListrikPay.</p></div><form class="stack auth-form" data-form="login"><div class="field"><label for="f-username">Username</label><div class="auth-input">${I('users')}<input id="f-username" class="form-control" name="username" type="text" value="admin" required autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="Username atau email"></div></div><div class="field"><label for="login-password">Password</label><div class="password-wrap auth-input">${I('lock')}<input id="login-password" class="form-control" type="password" name="password" required autocomplete="current-password" maxlength="128" placeholder="Masukkan password">${btn('Lihat','toggle-password','','btn-small','data-target="login-password" aria-controls="login-password" aria-pressed="false"')}</div></div>${errBox()}<button class="btn btn-primary auth-submit" type="submit">Masuk ke ListrikPay ${I('arrow')}</button></form><p class="auth-session-note">${I('lock')} <span>Sesi dipertahankan saat halaman dimuat ulang, selama masih berlaku.</span></p>`);
+}
+function passwordForm(gate=false){return `<form class="stack" data-form="password">${field('Password saat ini','currentPassword','','password','required autocomplete="current-password" maxlength="128"')}${field('Password baru','newPassword','','password','required minlength="14" maxlength="128" autocomplete="new-password"')}${field('Ulangi password baru','confirmPassword','','password','required minlength="14" maxlength="128" autocomplete="new-password"')}<p class="muted">Minimal 14 karakter, dengan huruf dan angka. Setelah disimpan, masuk kembali.</p>${errBox()}<button type="submit" class="btn btn-primary">Ubah password</button>${gate?btn('Keluar','logout','logout'):''}</form>`;}
+function renderPasswordGate(){closeModal();$('app').innerHTML=authFrame(`<div class="auth-heading"><div class="eyebrow">KEAMANAN AKUN</div><h1>Amankan akun.</h1><p class="muted">Ubah password awal sebelum mengakses aplikasi.</p></div><div class="auth-form">${passwordForm(true)}</div>`);}
+// SHELL, ROUTER AND NAVIGATION
+function navMarkup(mobile=false){return routes.map(([r,t,ic,short])=>`<button type="button" data-action="navigate" data-route="${r}" class="${mobile?'':'nav-link '}${S.route===r?'active':''}" ${S.route===r?'aria-current="page"':''}>${I(ic)}<span>${E(mobile?short:t)}</span></button>`).join('');}
+function shell(){
+  $('app').innerHTML=`<div class="app-shell"><aside class="sidebar" aria-label="Navigasi utama">${brand()}<nav class="nav-group"><p class="nav-caption">MENU UTAMA</p>${navMarkup()}</nav><div class="sidebar-footer"><div class="nav-caption">AKUN</div>${btn('Keluar','logout','logout')}<span class="version">DEVELOPER RAFA PUTRA<br>ListrikPay v${CONFIG.version}</span></div></aside><div class="main"><header class="topbar"><div class="breadcrumb-text muted">Workspace / <strong id="breadcrumb">Dashboard</strong></div>${brand()}<div class="top-actions"><div id="sync-indicator" class="sync-indicator" data-state="pending" role="status" aria-live="polite"><span>Memuat</span></div>${btn('','theme',S.settings.theme==='dark'?'sun':'moon','btn-icon','aria-label="Ubah tema" id="theme-button"')}<div class="profile"><span class="avatar">${E((S.user?.name||'A')[0])}</span><div><strong>${E(S.user?.name||'Administrator')}</strong><small>Administrator</small></div></div>${btn('','mobile-menu','menu','btn-icon mobile-menu','aria-label="Buka menu"')}</div></header><main id="view" class="content container-fluid" tabindex="-1"></main></div><nav class="mobile-nav" aria-label="Navigasi HP">${navMarkup(true)}</nav></div>`;
+}
+function syncNav(){document.querySelectorAll('[data-action=navigate]').forEach(b=>{const active=b.dataset.route===S.route;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});if($('breadcrumb'))$('breadcrumb').textContent=routes.find(r=>r[0]===S.route)?.[1]||'Dashboard';}
+const motionOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateContent(el,kind='route'){if(!el?.animate||!motionOK())return;const frames=kind==='route'?[{opacity:.9,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}]:[{opacity:.82},{opacity:1}];el.getAnimations().forEach(a=>a.cancel());el.animate(frames,{duration:kind==='route'?170:125,easing:'cubic-bezier(.2,.75,.25,1)'});}
+function renderView(html){const v=$('view');if(!v)return;const changed=v.dataset.route!==S.route;v.dataset.route=S.route;v.innerHTML=html;if(changed)animateContent(v);}
+
+function skeletonRows(){return `<div class="sk-table" aria-hidden="true">${Array.from({length:5},()=>`<div class="sk-row">${[90,72,65,50].map(w=>`<span class="sk-line" style="width:${w}%"></span>`).join('')}</div>`).join('')}</div>`;}
+function skeletonKpis(labels){return `<div class="kpis" aria-hidden="true">${labels.map(([label,icon])=>`<div class="card kpi"><span class="kpi-icon">${I(icon)}</span><span class="kpi-label">${E(label)}</span><span class="sk-line sk-value"></span><span class="sk-line sk-hint"></span></div>`).join('')}</div>`;}
+function skeleton(route){
+  const sk=(content)=>`<div data-dynamic aria-busy="true" aria-label="Memuat data">${content}</div>`;
+  if(route==='dashboard')return head('Dashboard','Ringkasan pembayaran dan aktivitas bulanan.',btn('Buat struk','navigate','plus','btn-primary',routeAttr('create')))+periodForm('dashboard')+sk(skeletonKpis([['Pelanggan aktif','users'],['Total transaksi','receipt'],['Total pembayaran','wallet'],['Pendapatan admin','chart']])+`<section class="hero-action"><div class="hero-copy">${I('printer')}<div><h2>Buat struk baru</h2><p>Catat pembayaran dan cetak struk thermal 58 mm.</p></div></div>${btn('Mulai sekarang','navigate','arrow','',routeAttr('create'))}</section><div class="two-col"><section class="card"><h2>Statistik transaksi</h2><div class="sk-chart">${[35,60,48,80,65,95].map(n=>`<span class="sk-line" style="height:${n}%"></span>`).join('')}</div></section><section class="card"><h2>Komposisi pembayaran</h2>${skeletonRows()}</section><section class="card" style="grid-column:1/-1"><h2>Transaksi terbaru</h2>${skeletonRows()}</section></div>`);
+  if(route==='customers'){
+    const f=S.filters.customers;
+    return head('Data Pelanggan','Kelola pelanggan dan gunakan kembali data setiap bulan.',btn('Tambah pelanggan','customer-add','plus','btn-primary'))+`<section class="card"><form class="toolbar" data-form="filter" data-key="customers">${field('Cari pelanggan','search',f.search,'search','placeholder="Nama, ID atau nomor meter" maxlength="100"')}${selectField('Status','status',f.status,[['ACTIVE','Aktif'],['ARCHIVED','Diarsipkan'],['ALL','Semua']])}<button type="submit" class="btn">${I('search')} Cari</button></form>${sk(skeletonRows())}</section>`;
+  }
+  if(route==='history'){
+    const f=S.filters.history;
+    return head('Riwayat Struk','Cari transaksi, cetak ulang, dan koreksi pembayaran.')+`<section class="card"><form class="toolbar" data-form="filter" data-key="history">${field('Pencarian','search',f.search,'search','placeholder="Nama, ID, nomor struk" maxlength="120"')}${field('Periode','period',f.period,'month')}${selectField('Status','status',f.status,[['ALL','Semua'],['PAID','Lunas tercatat'],['VOID','Batal']])}<button type="submit" class="btn">${I('search')} Cari</button>${btn('Reset','reset-filter','','','data-key="history"')}</form>${sk(skeletonRows())}</section>`;
+  }
+  if(route==='reports')return head('Laporan Bulanan','Rekap pembayaran berdasarkan periode tagihan.',btn('Ekspor Excel','export','download','btn-primary'))+periodForm('reports')+sk(skeletonKpis([['Transaksi lunas','receipt'],['Total tagihan','wallet'],['Biaya admin','chart'],['Total pembayaran','wallet']])+`<section class="card"><h2>Rekap bulanan</h2>${skeletonRows()}</section>`);
+  return head(route==='create'?'Buat Struk':'Pengaturan','Memuat pengaturan aplikasi.')+sk(`<div class="receipt-layout"><section class="card"><div class="sk-form">${'<span class="sk-line"></span>'.repeat(8)}</div></section><section class="card"><div class="skeleton" style="height:270px"></div></section></div>`);
+}
+function pageHtml(route,data){if(route==='dashboard')return dashboardPage(data);if(route==='customers')return customersPage(data);if(route==='history')return historyPage(data);if(route==='reports')return reportsPage(data);if(route==='settings')return settingsPage();return createPage();}
+function hydrate(route,html,onlyDynamic){
+  const view=$('view'),current=view?.querySelector('[data-dynamic]');
+  if(onlyDynamic&&current){const template=document.createElement('template');template.innerHTML=html;const incoming=template.content.querySelector('[data-dynamic]');if(incoming){const wasLoading=current.getAttribute('aria-busy')==='true';current.replaceWith(incoming);if(wasLoading&&!incoming.hasAttribute('aria-busy')){for(const el of incoming.children)animateContent(el,'hydrate');}return;}}
+  renderView(html);
+}
+async function navigate(route,options={}){
+  if(!routes.some(r=>r[0]===route))return;
+  if(route===S.route&&!options.keepDraft){closeModal();return;}
+  if(S.route==='create'&&S.draft?.dirty&&!options.keepDraft&&!confirm('Tinggalkan formulir? Isian yang belum disimpan akan dihapus.'))return;
+  if(!options.keepDraft&&S.route==='create'&&route!=='create'){S.draft=null;S.selectedCustomer=null;}
+  clearTimeout(S.searchTimer);closeModal();S.route=route;storage.setRoute(route);syncNav();window.scrollTo(0,0);void loadRoute();$('view')?.focus({preventScroll:true});
+}
+async function loadRoute(options={}){
+  if(options.background&&!options.afterWrite&&(S.routeLoading||!$('view')?.querySelector('[data-dynamic]:not([aria-busy])')))return;
+  const epoch=++S.navEpoch,route=S.route,session=DataCache.session;
+  const valid=()=>epoch===S.navEpoch&&session===DataCache.session&&S.user&&$('view');
+  if(!S.token||!S.user)return;
+  S.routeLoading=epoch;let displayed=false;
+  try{
+    if(route==='create'){
+      if(!S.settingsReady){renderView(skeleton(route));setSync('pending','Memuat pengaturan');await ensureSettings();}
+      if(!valid())return;if(!S.draft)S.draft=newDraft();renderView(createPage());updatePreview();setSync('ok','Siap');return;
+    }
+    const [a,p]=routeRequest(route);
+    let entry=DataCache.peek(a,p);
+    if(!entry&&!options.background){if(options.keepToolbar)hydrate(route,skeleton(route),true);else renderView(skeleton(route));setSync('pending','Memuat data');}
+    if(entry&&!options.background){if(route==='settings')applySettings(entry.data);hydrate(route,pageHtml(route,entry.data),!!options.keepToolbar);displayed=true;setSync(entry.fresh?'ok':'pending',entry.fresh?'Tersedia':'Sinkronisasi');}
+    if(entry?.fresh&&!options.force){Prefetch.schedule();return;}
+    // During initial login, use the shared bootstrap rather than a duplicate request.
+    if(S.bootstrapPromise){
+      try{await S.bootstrapPromise;}catch(e){if(e.code!=='BUSY')throw e;}
+      if(!valid())return;entry=DataCache.peek(a,p);
+      if(entry?.fresh){if(route==='settings')applySettings(entry.data);hydrate(route,pageHtml(route,entry.data),route!=='settings');setSync('ok','Tersinkron');S.lastSync=Date.now();Prefetch.schedule();return;}
+    }
+    setSync('pending',displayed||options.background?'Sinkronisasi':'Memuat data');
+    const data=await DataCache.get(a,p,!!options.force);
+    if(!valid())return;
+    // Never repaint settings while a form is being edited; background sync excludes that route.
+    if(route==='settings'){if(displayed)return setSync(JSON.stringify(entry?.data)===JSON.stringify(data)?'ok':'stale',JSON.stringify(entry?.data)===JSON.stringify(data)?'Tersinkron':'Buka ulang untuk data baru');applySettings(data);}
+    if(!((displayed||options.background)&&entry&&JSON.stringify(entry.data)===JSON.stringify(data)))hydrate(route,pageHtml(route,data),route!=='settings'&&(displayed||options.background||!!$('view')?.querySelector('[aria-busy="true"][data-dynamic]')));
+    S.lastSync=Date.now();setSync('ok','Tersinkron');Prefetch.schedule();
+  }catch(e){
+    if(!valid()||e.code==='SUPERSEDED')return;
+    if(displayed||options.background){setSync(navigator.onLine===false?'offline':'stale',navigator.onLine===false?'Offline':'Data terakhir');return;}
+    setSync('stale','Belum sinkron');renderView(head(routes.find(r=>r[0]===route)?.[1]||'Halaman','Periksa koneksi atau izin akun.')+`<div class="card">${empty('Tidak dapat memuat',e.message,btn('Coba lagi','retry','history','btn-primary'))}</div>`);
+  }finally{if(S.routeLoading===epoch)S.routeLoading=0;}
+}
+// DASHBOARD AND REPORT RENDERERS
+function kpi(label,value,hint,icon){return `<div class="card kpi"><span class="kpi-icon">${I(icon)}</span><span class="kpi-label">${E(label)}</span><strong class="kpi-value num">${E(value)}</strong><small>${E(hint)}</small></div>`;}
+function periodForm(key){const f=S.filters[key];return `<form class="toolbar" data-form="filter" data-key="${key}">${field('Periode','period',f.period,'month','required') }<button class="btn" type="submit">Tampilkan</button></form>`;}
+function recentRows(rows){return rows.length?rows.map(t=>`<div class="activity"><div class="avatar">${I('receipt')}</div><div class="activity-copy"><strong>${E(t.customerName)}</strong><small>${E(t.paymentDate||'')} · ${E(monthLabel(t.period))}</small></div><div class="activity-amount num">${rp(t.total)}<br>${status(t.status)}</div>${btn('','transaction-detail','arrow','btn-icon btn-small',idAttr(t.id)+' aria-label="Lihat transaksi"')}</div>`).join(''):empty('Belum ada transaksi','Pembayaran yang tercatat akan muncul di sini.');}
+function breakdown(summary){return [['Tagihan',summary.bill],['Biaya admin',summary.adminFee],['Denda',summary.penalty]].map(([l,n])=>`<div><div class="line-between"><span class="muted">${l}</span><strong class="num">${rp(n)}</strong></div><div class="meter-track"><div class="meter-fill" style="width:${summary.total?Math.min(100,n/summary.total*100):0}%"></div></div></div>`).join('');}
+function dashboardPage(d){
+  const s=d.summary;const max=Math.max(1,...d.series.map(r=>r.count));
+  return head('Dashboard','Ringkasan pembayaran dan aktivitas bulanan.',btn('Buat struk','navigate','plus','btn-primary',routeAttr('create')))+periodForm('dashboard')+`<div data-dynamic><div class="kpis">${kpi('Pelanggan aktif',d.customers,'Database pelanggan','users')}${kpi('Total transaksi',s.count,'Lunas pada periode ini','receipt')}${kpi('Total pembayaran',rp(s.total),'Tagihan + admin + denda','wallet')}${kpi('Pendapatan admin',rp(s.adminFee),'Biaya jasa tercatat','chart')}</div><section class="hero-action"><div class="hero-copy">${I('printer')}<div><h2>Buat struk baru</h2><p>Catat pembayaran dan cetak struk thermal 58 mm.</p></div></div>${btn('Mulai sekarang','navigate','arrow','',routeAttr('create'))}</section><div class="two-col"><section class="card"><div class="card-head"><div><h2>Statistik transaksi</h2><p class="muted">6 bulan terakhir</p></div></div><div class="chart-bars" role="img" aria-label="Jumlah transaksi enam bulan: ${E(d.series.map(r=>monthLabel(r.period)+' '+r.count).join(', '))}">${d.series.map(r=>`<div class="bar-item"><strong class="num">${r.count}</strong><div class="bar-track"><div class="bar" style="height:${Math.round(r.count/max*100)}%"></div></div><span>${E(monthLabel(r.period).split(' ')[0].slice(0,3))}</span></div>`).join('')}</div></section><section class="card"><div class="card-head"><div><h2>Komposisi pembayaran</h2><p class="muted">Periode ${E(monthLabel(d.period))}</p></div></div><div class="breakdown">${breakdown(s)}</div></section><section class="card" style="grid-column:1/-1"><div class="card-head"><h2>Transaksi terbaru</h2>${btn('Lihat semua','navigate','arrow','btn-small',routeAttr('history'))}</div>${recentRows(d.recent)}</section></div><div class="footer-note">DEVELOPER RAFA PUTRA</div></div>`;
+}
+function table(headers,rows){return `<div class="table-wrap"><table class="data-table"><thead><tr>${headers.map(h=>`<th scope="col">${E(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((cell,i)=>`<td data-label="${E(headers[i])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function pagination(p,key){const max=Math.max(1,Math.ceil(p.total/p.pageSize));return `<div class="pagination-row"><small>${p.total} data · Halaman ${p.page} dari ${max}</small><div class="actions">${btn('Sebelumnya','page','','btn-small',`data-key="${key}" data-page="${Math.max(1,p.page-1)}" ${p.page<=1?'disabled':''}`)}${btn('Berikutnya','page','','btn-small',`data-key="${key}" data-page="${Math.min(max,p.page+1)}" ${p.page>=max?'disabled':''}`)}</div></div>`;}
+function customersPage(p){const f=S.filters.customers;return head('Data Pelanggan','Kelola pelanggan dan gunakan kembali data setiap bulan.',btn('Tambah pelanggan','customer-add','plus','btn-primary'))+`<section class="card"><form class="toolbar" data-form="filter" data-key="customers">${field('Cari pelanggan','search',f.search,'search','placeholder="Nama, ID atau nomor meter" maxlength="100"')}${selectField('Status','status',f.status,[['ACTIVE','Aktif'],['ARCHIVED','Diarsipkan'],['ALL','Semua']])}<button type="submit" class="btn">${I('search')} Cari</button></form><div data-dynamic>${p.items.length?table(['Pelanggan','ID pelanggan','Daya','Status','Aksi'],p.items.map(c=>[`<strong>${E(c.name)}</strong>`,E(c.customerNumber),E(c.power)+' VA',status(c.status),`<div class="actions">${btn('Detail','customer-detail','','btn-small',idAttr(c.id))}${c.status==='ACTIVE'?btn('Buat struk','customer-receipt','printer','btn-small',idAttr(c.id)):''}${customerStatusButton(c,'btn-small')}</div>`])):empty('Tidak ada pelanggan','Tambahkan pelanggan atau ubah filter.',btn('Tambah pelanggan','customer-add','plus','btn-primary'))}${pagination(p,'customers')}</div></section>`;}
+function historyPage(p){const f=S.filters.history;return head('Riwayat Struk','Cari transaksi, cetak ulang, dan koreksi pembayaran.')+`<section class="card"><form class="toolbar" data-form="filter" data-key="history">${field('Pencarian','search',f.search,'search','placeholder="Nama, ID, nomor struk" maxlength="120"')}${field('Periode','period',f.period,'month')}${selectField('Status','status',f.status,[['ALL','Semua'],['PAID','Lunas tercatat'],['VOID','Batal']])}<button type="submit" class="btn">${I('search')} Cari</button>${btn('Reset','reset-filter','','','data-key="history"')}</form><div data-dynamic>${p.items.length?table(['No. struk','Pelanggan','Periode','Total','Status','Aksi'],p.items.map(t=>[E(t.receiptNumber),E(t.customerName),E(monthLabel(t.period)),`<strong class="num">${rp(t.total)}</strong>`,status(t.status),`<div class="actions">${btn('Detail','transaction-detail','','btn-small',idAttr(t.id))}${t.status==='PAID'?btn('Cetak','print','printer','btn-small',idAttr(t.id)):''}</div>`])):empty('Tidak ada transaksi','Ubah filter atau catat pembayaran baru.',btn('Buat struk','navigate','plus','btn-primary',routeAttr('create')))}${pagination(p,'history')}</div></section>`;}
+function reportsPage(d){const s=d.summary,p=d.page;return head('Laporan Bulanan','Rekap pembayaran berdasarkan periode tagihan.',btn('Ekspor Excel','export','download','btn-primary'))+periodForm('reports')+`<div data-dynamic><div class="kpis">${kpi('Transaksi lunas',s.count,`${s.voidCount} transaksi batal`,'receipt')}${kpi('Total tagihan',rp(s.bill),'Tagihan tercatat','wallet')}${kpi('Biaya admin',rp(s.adminFee),'Pendapatan jasa','chart')}${kpi('Total pembayaran',rp(s.total),'Termasuk denda','wallet')}</div><section class="card"><div class="card-head"><h2>Rekap ${E(monthLabel(d.period))}</h2><small>Transaksi batal tidak masuk total.</small></div>${p.items.length?table(['Pelanggan','Tagihan','Admin','Denda','Total','Status'],p.items.map(t=>[E(t.customerName),rp(t.bill),rp(t.adminFee),rp(t.penalty),rp(t.total),status(t.status)])):empty('Belum ada transaksi','Pilih periode lain atau buat struk baru.')}${pagination(p,'reports')}</section></div>`;}
+// MODALS, CUSTOMERS AND RECEIPTS
+function openModal(title,html){if($('modal-root').hidden)S.modalReturn=document.activeElement;const root=$('modal-root');root.hidden=false;root.innerHTML=`<section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">${E(title)}</h2>${btn('','modal-close','close','btn-icon','aria-label="Tutup dialog"')}</div>${html}</section>`;document.body.style.overflow='hidden';$('app').inert=true;root.querySelector('button,input,select,textarea')?.focus();}
+function closeModal(){const root=$('modal-root');if(root.hidden)return;root.hidden=true;root.innerHTML='';document.body.style.overflow='';$('app').inert=false;if(S.modalReturn?.isConnected)S.modalReturn.focus();S.modalReturn=null;}
+function customerForm(c={}){return `<form class="stack" data-form="customer" data-id="${E(c.id||'')}"><div class="form-grid">${field('ID pelanggan *','customerNumber',c.customerNumber,'text','required pattern="[0-9]{8,24}" maxlength="24" inputmode="numeric"')}${field('Nama pelanggan *','name',c.name,'text','required maxlength="100"')}${field('Nomor meter','meterNumber',c.meterNumber,'text','pattern="[0-9]{6,24}" maxlength="24" inputmode="numeric"')}${field('Tarif','tariff',c.tariff,'text','maxlength="24" placeholder="R1"')}${field('Daya (VA)','power',c.power??0,'number',amountAttrs)}${field('Nomor HP (opsional)','phone',c.phone,'tel','maxlength="30"')}${textArea('Alamat (opsional)','address',c.address,250)}</div>${errBox()}<div class="actions">${btn('Batal','modal-close')}<button class="btn btn-primary" type="submit">Simpan pelanggan</button></div></form>`;}
+function customerStatusButton(c,cls=''){return btn(c.status==='ACTIVE'?'Hapus':'Pulihkan','customer-status',c.status==='ACTIVE'?'trash':'history',cls+' '+(c.status==='ACTIVE'?'btn-danger-soft':''),idAttr(c.id)+` data-status="${c.status==='ACTIVE'?'ARCHIVED':'ACTIVE'}"`);}
+function customerDetail(c){openModal('Detail pelanggan',`<div class="stack"><div class="line-between"><h2>${E(c.name)}</h2>${status(c.status)}</div>${[['ID pelanggan',c.customerNumber],['Nomor meter',c.meterNumber],['Tarif / daya',`${c.tariff||'—'} / ${c.power} VA`],['Alamat',c.address],['Nomor HP',c.phone]].map(([l,v])=>`<div class="line-between"><span class="muted">${E(l)}</span><strong>${E(v||'—')}</strong></div>`).join('')}<div class="actions">${btn('Edit','customer-edit','','',idAttr(c.id))}${c.status==='ACTIVE'?btn('Buat struk','customer-receipt','printer','btn-primary',idAttr(c.id)):''}${customerStatusButton(c)}</div></div>`);}
+function newDraft(){return {customerId:'',period:monthNow(),paymentDate:today(),bill:'',adminFee:String(S.settings.defaultAdminFee??2500),penalty:'0',paymentMethod:'CASH',externalReference:'',notes:'',confirmReceived:false,requestKey:makeKey(),replacementOf:'',dirty:false};}
+function receiptPaper(t,opts={}){
+  const s=t.template||S.settings;const demo=false;const line=(k,v)=>`<div class="paper-line"><span>${E(k)}</span><span>${E(v??'—')}</span></div>`;
+  const safeLogo=typeof s.logo==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(s.logo)?s.logo:'';
+  return `<article class="paper">${safeLogo?`<img src="${E(safeLogo)}" alt="Logo usaha">`:''}<h3>${E(s.businessName||'ListrikPay')}</h3>${s.businessAddress?`<div class="center">${E(s.businessAddress)}</div>`:''}${s.businessPhone?`<div class="center">${E(s.businessPhone)}</div>`:''}<div class="center">${E(s.receiptHeader)}</div><div class="center"><strong>${demo?'SIMULASI · ':''}BUKTI INTERNAL</strong></div><hr>${line('No. struk',t.receiptNumber||'PREVIEW')}${line('ID pelanggan',t.customerNumber||'—')}${line('Nama',t.customerName||'—')}${s.showTariff?line('Tarif',t.tariff||'—'):''}${s.showPower?line('Daya',t.power?`${t.power} VA`:'—'):''}${line('Periode',monthLabel(t.period))}${line('Tanggal bayar',t.paymentDate||'—')}${s.showReference&&t.externalReference?line('Referensi',t.externalReference):''}<hr>${line('Tagihan',rp(t.bill))}${line('Biaya admin',rp(t.adminFee))}${line('Denda',rp(t.penalty))}<hr><div class="paper-total">${line('TOTAL',rp(t.total))}</div><hr><div class="center"><strong>${opts.draft?'PREVIEW — BELUM TERSIMPAN':t.status==='VOID'?'BATAL — TIDAK BERLAKU':demo?'SIMULASI LUNAS':'LUNAS TERCATAT'}</strong></div>${opts.copy?'<div class="center">SALINAN STRUK</div>':''}${t.status==='VOID'&&t.voidReason?`<div class="center">${E(t.voidReason)}</div>`:''}<div class="center">${E(s.receiptFooter)}</div><div class="paper-notice">Bukan bukti pembayaran resmi PLN.</div></article>`;
+}
+function createPage(){const d=S.draft,c=S.selectedCustomer;return head('Buat Struk','Catat pembayaran yang benar-benar diterima dan cetak bukti internal.')+`<div class="receipt-layout"><section class="card"><form data-form="transaction" id="transaction-form" class="stack"><div class="card-head"><h2>Informasi pembayaran</h2>${d.replacementOf?'<span class="status">Koreksi transaksi</span>':''}</div><div class="field"><span class="field-label">Pelanggan *</span><div class="notice" id="selected-customer">${c?`<strong>${E(c.name)}</strong> · ${E(c.customerNumber)}`:'Belum ada pelanggan dipilih.'}</div>${btn('Pilih pelanggan','pick-customer','search','',''+(d.replacementOf?'disabled':''))}</div><div class="form-grid">${field('Bulan tagihan *','period',d.period,'month','required '+(d.replacementOf?'readonly':''))}${field('Tanggal pembayaran *','paymentDate',d.paymentDate,'date',`required max="${today()}"`)}${field('Tagihan listrik (Rp) *','bill',d.bill,'number',amountAttrs)}${field('Biaya admin (Rp) *','adminFee',d.adminFee,'number',amountAttrs)}${field('Denda (Rp)','penalty',d.penalty,'number',amountAttrs)}${selectField('Metode pembayaran','paymentMethod',d.paymentMethod,[['CASH','Tunai'],['TRANSFER','Transfer'],['OTHER','Lainnya']])}${field('Referensi pembayaran (opsional)','externalReference',d.externalReference,'text','maxlength="100"')}${textArea('Catatan (opsional)','notes',d.notes,300)}</div><div class="total-box"><span class="muted">Total pembayaran</span><strong class="num" id="draft-total">Rp0</strong></div>${checkbox('Saya mengonfirmasi pembayaran ini sudah diterima.', 'confirmReceived', d.confirmReceived)}${errBox()}<div class="actions"><button class="btn btn-primary" type="submit">${I('check')} Simpan transaksi</button>${btn('Reset','reset-draft')}</div></form></section><section class="card preview-card"><div class="card-head"><div><h2>Preview struk</h2><p class="muted">Thermal 58 mm · hitam putih</p></div>${I('printer')}</div><div class="paper-stage" id="receipt-preview"></div><p class="muted" style="margin-top:12px;font-size:12px">Cetak tersedia setelah transaksi berhasil tersimpan.</p></section></div>`;}
+function readDraft(){const f=$('transaction-form');if(!f||!S.draft)return;const v=formValues(f);Object.assign(S.draft,v,{confirmReceived:f.elements.confirmReceived.checked});}
+function updatePreview(){if(!$('receipt-preview')||!S.draft)return;const d=S.draft,c=S.selectedCustomer||{};const nums=[d.bill,d.adminFee,d.penalty].map(v=>Number(v)||0);const total=nums.reduce((a,b)=>a+b,0);$('draft-total').textContent=rp(total);$('receipt-preview').innerHTML=receiptPaper({...d,customerName:c.name,customerNumber:c.customerNumber,tariff:c.tariff,power:c.power,total,template:S.settings},{draft:true});}
+async function pickCustomer(search='',page=1){const args={search,status:'ACTIVE',page,pageSize:CONFIG.pageSize};const cached=DataCache.peek('customers.list',args);if(!cached?.fresh)openModal('Pilih pelanggan',`<div aria-busy="true" aria-label="Memuat pelanggan">${skeletonRows()}</div>`);let p;try{p=cached?.fresh?cached.data:await DataCache.get('customers.list',args);}catch(e){if(S.token)openModal('Pilih pelanggan',empty('Tidak dapat memuat',e.message,btn('Coba lagi','pick-customer','history','btn-primary')));return;}if(!S.token||S.route!=='create')return;openModal('Pilih pelanggan',`<form class="toolbar" data-form="pick-search">${field('Cari pelanggan','search',search,'search','maxlength="100"')}<button class="btn" type="submit">Cari</button></form><div class="stack">${p.items.length?p.items.map(c=>`<div class="line-between"><div><strong>${E(c.name)}</strong><div class="muted">${E(c.customerNumber)} · ${E(c.power)} VA</div></div>${btn('Pilih','choose-customer','','btn-small',idAttr(c.id))}</div>`).join(''):empty('Pelanggan tidak ditemukan','Tambah pelanggan melalui menu Data Pelanggan.')}</div><div class="pagination-row"><small>${p.total} pelanggan</small><div class="actions">${btn('Sebelumnya','pick-page','','btn-small',`data-search="${E(search)}" data-page="${page-1}" ${page<=1?'disabled':''}`)}${btn('Berikutnya','pick-page','','btn-small',`data-search="${E(search)}" data-page="${page+1}" ${page*CONFIG.pageSize>=p.total?'disabled':''}`)}</div></div>`);}
+async function startReceipt(c,old=null){if(S.route==='create'&&S.draft?.dirty&&!confirm('Ganti formulir yang belum disimpan?'))return;S.draft=newDraft();S.selectedCustomer=c;S.draft.customerId=c.id;if(old)Object.assign(S.draft,{period:old.period,paymentDate:old.paymentDate,bill:String(old.bill),adminFee:String(old.adminFee),penalty:String(old.penalty),paymentMethod:old.paymentMethod,externalReference:old.externalReference,notes:old.notes,replacementOf:old.id});await navigate('create',{keepDraft:true});}
+function transactionDetail(t){openModal('Detail transaksi',`<div class="stack"><div class="line-between">${status(t.status)}<strong class="num">${rp(t.total)}</strong></div><div class="paper-stage">${receiptPaper(t)}</div>${t.notes?`<div class="notice">Catatan: ${E(t.notes)}</div>`:''}${t.replacementOf?`<div class="notice">Pengganti transaksi ${E(t.replacementOf)}</div>`:''}<div class="actions">${t.status==='PAID'?btn('Cetak struk','print','printer','btn-primary',idAttr(t.id))+btn('Batalkan / koreksi','void-form','','btn-danger-soft',idAttr(t.id)):btn('Buat transaksi pengganti','replacement','plus','btn-primary',idAttr(t.id))}</div></div>`);}
+async function printTransaction(id){const result=await api('transactions.print',{id});$('print-area').innerHTML=receiptPaper(result.transaction,{copy:result.isCopy});window.print();}
+// SETTINGS AND EXPORT
+function settingsPage(){const s=S.settings;return head('Pengaturan','Sesuaikan identitas usaha, template struk, dan keamanan akun.')+`<div class="receipt-layout"><section class="card"><form class="stack" data-form="settings"><h2>Identitas usaha</h2>${field('Nama usaha *','businessName',s.businessName,'text','required maxlength="80"')}${field('Alamat usaha','businessAddress',s.businessAddress,'text','maxlength="200"')}${field('Telepon usaha','businessPhone',s.businessPhone,'tel','maxlength="30"')}<h2>Template struk</h2>${field('Header struk *','receiptHeader',s.receiptHeader,'text','required maxlength="80"')}${textArea('Footer struk','receiptFooter',s.receiptFooter,250)}${field('Biaya admin default (Rp)','defaultAdminFee',s.defaultAdminFee,'number',amountAttrs)}<div class="field"><label for="logo-file">Logo usaha (PNG/JPG/WebP)</label><input type="file" id="logo-file" class="form-control" name="logoFile" accept="image/png,image/jpeg,image/webp"><small>Logo akan diperkecil sebelum dikirim ke server.</small></div>${checkbox('Hapus logo lama','removeLogo',false)}${checkbox('Tampilkan tarif','showTariff',s.showTariff)}${checkbox('Tampilkan daya','showPower',s.showPower)}${checkbox('Tampilkan referensi','showReference',s.showReference)}${selectField('Tema','theme',s.theme,[['dark','Dark mode'],['light','Light mode']])}${errBox()}<button class="btn btn-primary" type="submit">Simpan pengaturan</button></form></section><div class="stack"><section class="card"><div class="card-head"><h2>Preview template</h2><small>58 mm</small></div><div class="paper-stage">${receiptPaper({template:s,customerName:'Contoh pelanggan',customerNumber:'000000000000',period:monthNow(),paymentDate:today(),bill:150000,adminFee:s.defaultAdminFee,penalty:0,total:150000+Number(s.defaultAdminFee),tariff:'R1',power:900},{draft:true})}</div></section><section class="card stack"><h2>Keamanan akun</h2><p class="muted">Ubah password secara berkala dan keluar dari perangkat bersama.</p>${btn('Ubah password','password-modal','lock')}${btn('Keluar','logout','logout','btn-danger-soft')}</section></div></div>`;}
+async function resizeLogo(file){if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('Logo harus PNG/JPG/WebP maksimal 5 MB.');const img=new Image(),url=URL.createObjectURL(file);try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Gambar tidak dapat dibaca.'));img.src=url;});const canvas=document.createElement('canvas');const ratio=Math.min(1,180/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.75);if(data.length>30000)data=canvas.toDataURL('image/jpeg',.45);if(data.length>30000)throw new Error('Logo terlalu kompleks. Gunakan gambar yang lebih sederhana.');return data;}finally{URL.revokeObjectURL(url);}}
+const enc=new TextEncoder();const xml=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));function crc(b){let n=-1;for(let x of b){n^=x;for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0)}return (n^-1)>>>0}function zip(files){let parts=[],central=[],offset=0,size=0;for(let [name,content] of Object.entries(files)){let n=enc.encode(name),b=enc.encode(content),c=crc(b),h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,c,true);v.setUint32(18,b.length,true);v.setUint32(22,b.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,b);let q=new Uint8Array(46+n.length),w=new DataView(q.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint32(16,c,true);w.setUint32(20,b.length,true);w.setUint32(24,b.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);q.set(n,46);central.push(q);offset+=h.length+b.length;size+=q.length}let end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,central.length,true);v.setUint16(10,central.length,true);v.setUint32(12,size,true);v.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function exportExcel(data){
+  const s=data.summary;
+  const rows=[data.columns,...data.records,['TOTAL LUNAS','','','','',s.bill,s.adminFee,s.penalty,s.total,'','']];
+  const sheet=rows.map((row,i)=>`<row r="${i+1}">${row.map((c,j)=>{const ref=String.fromCharCode(65+j)+(i+1);return typeof c==='number'?`<c r="${ref}"><v>${Number.isFinite(c)?c:0}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xml(c)}</t></is></c>`;}).join('')}</row>`).join('');
+  const files={
+    '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+    '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Laporan" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml':`<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="5" width="28" customWidth="1"/><col min="6" max="11" width="18" customWidth="1"/></cols><sheetData>${sheet}</sheetData></worksheet>`
+  };
+  const blob=zip(files);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=data.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+// CUSTOMER UX: reuse fresh complete customer rows; mutations remain server-validated.
+function cachedCustomer(id){for(const entry of Array.from(DataCache.entries.values()).reverse()){if(entry.action!=='customers.list'||entry.stamp!==DataCache.stamp(entry.action)||Date.now()-entry.at>=CACHE_RULES[entry.action].ttl)continue;const c=entry.data?.items?.find(row=>row.id===id);if(c)return c;}return null;}
+async function readCustomer(id){return cachedCustomer(id)||await api('customers.get',{id});}
+function confirmCustomerStatus(id,next){const c=cachedCustomer(id);const remove=next==='ARCHIVED';openModal(remove?'Hapus pelanggan?':'Pulihkan pelanggan?',`<form class="stack" data-form="customer-status" data-id="${E(id)}" data-status="${E(next)}"><p>${c?`<strong>${E(c.name)}</strong> · ${E(c.customerNumber)}`:'Pelanggan yang dipilih'}</p><div class="notice">${remove?'Pelanggan akan dikeluarkan dari daftar aktif. Riwayat struk dan transaksi tetap tersimpan. Kamu dapat memulihkan pelanggan melalui filter Diarsipkan.':'Pelanggan akan kembali ke daftar aktif dan dapat dipilih untuk membuat struk.'}</div>${errBox()}<div class="actions">${btn('Batal','modal-close')}<button type="submit" class="btn ${remove?'btn-danger-soft':'btn-primary'}">${I(remove?'trash':'history')} ${remove?'Hapus pelanggan':'Pulihkan pelanggan'}</button></div></form>`);}
+async function changeCustomerStatus(f){const id=f.dataset.id,next=f.dataset.status;const route=S.route;const request=route==='customers'?routeRequest(route):null;const before=request?DataCache.peek(...request):null;const result=await api('customers.status',{id,status:next,confirm:true});closeModal();toast(next==='ARCHIVED'?'Pelanggan dihapus dari daftar aktif.':'Pelanggan berhasil dipulihkan.');if(route==='customers'&&S.route===route&&before&&DataCache.key(...request)===DataCache.key(...routeRequest(route))){const p=before.data;const previous=p.items.find(c=>c.id===id);if(previous){const matches=S.filters.customers.status==='ALL'||result.status===S.filters.customers.status;const items=matches?p.items.map(c=>c.id===id?result:c):p.items.filter(c=>c.id!==id);const total=Math.max(0,p.total-(matches?0:1));const max=Math.max(1,Math.ceil(total/p.pageSize));if(p.page>max)S.filters.customers.page=max;else hydrate(route,customersPage({...p,items,total}),true);}}void loadRoute({background:!!$('view')?.querySelector('[data-dynamic]:not([aria-busy])'),force:true,afterWrite:true});}
+// ACTION CONTROLLER: one delegated entry point, with async guards.
+async function dispatch(b){
+  const a=b.dataset.action,id=b.dataset.id;
+  switch(a){
+    case 'navigate':await navigate(b.dataset.route);break;
+    case 'retry':await loadRoute({force:true});break;
+    case 'restore-retry':await bootstrap();break;
+    case 'page':S.filters[b.dataset.key].page=Number(b.dataset.page);await loadRoute({keepToolbar:true});break;
+    case 'reset-filter':S.filters.history={search:'',status:'ALL',period:'',page:1};await loadRoute();break;
+    case 'toggle-password':{const input=$(b.dataset.target);const reveal=input.type==='password';input.type=reveal?'text':'password';b.textContent=reveal?'Sembunyi':'Lihat';b.setAttribute('aria-pressed',String(reveal));break;}
+    case 'mobile-menu':openModal('Menu ListrikPay',`<nav class="nav-group">${navMarkup()}</nav><div class="actions" style="margin-top:18px">${btn('Keluar','logout','logout','btn-danger-soft')}</div>`);break;
+    case 'modal-close':closeModal();break;
+    case 'theme':{await ensureSettings();const v=S.settings.theme==='dark'?'light':'dark';const result=await api('settings.save',{theme:v});applySettings(result);if($('theme-button'))$('theme-button').innerHTML=I(v==='dark'?'sun':'moon');if(S.route==='settings')await loadRoute();break;}
+    case 'logout':if(confirm('Keluar dari ListrikPay?')){await api('auth.logout');resetAuth();}break;
+    case 'password-modal':openModal('Ubah password',passwordForm());break;
+    case 'customer-add':openModal('Tambah pelanggan',customerForm());break;
+    case 'customer-detail':customerDetail(await readCustomer(id));break;
+    case 'customer-edit':openModal('Edit pelanggan',customerForm(await readCustomer(id)));break;
+    case 'customer-status':confirmCustomerStatus(id,b.dataset.status);break;
+    case 'customer-receipt':await startReceipt(await readCustomer(id));break;
+    case 'pick-customer':readDraft();await pickCustomer();break;
+    case 'pick-page':await pickCustomer(b.dataset.search,Number(b.dataset.page));break;
+    case 'choose-customer':{const c=await readCustomer(id);if(c.status!=='ACTIVE')throw new Error('Pelanggan tidak aktif.');S.selectedCustomer=c;S.draft.customerId=c.id;S.draft.dirty=true;closeModal();$('selected-customer').innerHTML=`<strong>${E(c.name)}</strong> · ${E(c.customerNumber)}`;updatePreview();break;}
+    case 'reset-draft':if(confirm('Kosongkan formulir struk?')){S.draft=newDraft();S.selectedCustomer=null;renderView(createPage());updatePreview();}break;
+    case 'transaction-detail':transactionDetail(await api('transactions.get',{id}));break;
+    case 'print':await printTransaction(id);break;
+    case 'void-form':openModal('Batalkan atau koreksi transaksi',`<form class="stack" data-form="void" data-id="${E(id)}"><div class="notice">Transaksi asli akan tetap tersimpan dengan status batal. Untuk koreksi, buat transaksi pengganti setelah pembatalan.</div>${textArea('Alasan pembatalan *','reason','',300)}${checkbox('Saya mengonfirmasi pembatalan transaksi ini.','confirm',false)}${errBox()}<button type="submit" class="btn btn-danger-soft">Batalkan transaksi</button></form>`);break;
+    case 'replacement':{const t=await api('transactions.get',{id});if(t.status!=='VOID')throw new Error('Transaksi belum dibatalkan.');const c=await api('customers.get',{id:t.customerId});if(c.status!=='ACTIVE')throw new Error('Aktifkan pelanggan terlebih dahulu.');await startReceipt(c,t);break;}
+    case 'export':{const data=await api('reports.export',{period:S.filters.reports.period});exportExcel(data);toast('File Excel disiapkan.');break;}
+    default:throw new Error('Aksi tidak tersedia.');
+  }
+}
+async function submitForm(f){
+  const data=formValues(f),type=f.dataset.form;
+  switch(type){
+    case 'login':{
+      const result=await api('auth.login',{username:data.username.trim().toLowerCase(),password:data.password});
+      if(!validUser(result?.user)||typeof result.sessionToken!=='string'||result.sessionToken.length!==108)throw new Error('Respons login tidak valid. Hubungi pengelola aplikasi.');
+      S.user=result.user;S.token=result.sessionToken;const saved=storage.set(S.token);storage.setRoute('dashboard');
+      // Login success is distinct from data loading; a transient data failure must not clear the session.
+      try{enterApp();}catch(e){renderRestore('Sesi tersimpan, tetapi tampilan belum siap. Silakan coba kembali.');}
+      if(!saved)toast('Browser tidak mengizinkan penyimpanan sesi. Refresh mungkin meminta login kembali.',true);break;}
+
+    case 'password':if(data.newPassword!==data.confirmPassword)throw new Error('Konfirmasi password tidak sama.');await api('auth.changePassword',{currentPassword:data.currentPassword,newPassword:data.newPassword});resetAuth();toast('Password diperbarui. Silakan masuk kembali.');break;
+    case 'filter':Object.assign(S.filters[f.dataset.key],data,{page:1});await loadRoute({keepToolbar:true});break;
+    case 'customer-status':await changeCustomerStatus(f);break;
+    case 'customer':await api('customers.save',{...data,id:f.dataset.id||'',power:Number(data.power||0)});closeModal();toast('Pelanggan disimpan.');void loadRoute();break;
+    case 'pick-search':await pickCustomer(data.search);break;
+    case 'transaction':{
+      readDraft();const d=S.draft;
+      if(!d.customerId)throw new Error('Pilih pelanggan terlebih dahulu.');
+      if(!d.confirmReceived)throw new Error('Konfirmasi bahwa pembayaran sudah diterima.');
+      if([d.bill,d.adminFee,d.penalty].some(v=>v===''||!Number.isSafeInteger(Number(v))||Number(v)<0||Number(v)>CONFIG.maxAmount))throw new Error('Nominal harus bilangan bulat dan tidak negatif.');
+      const {dirty,...payload}=d;
+      const t=await api('transactions.create',payload);
+      S.draft=null;S.selectedCustomer=null;S.route='history';storage.setRoute('history');syncNav();void loadRoute();transactionDetail(t);toast('Transaksi tersimpan.');break;
+    }
+    case 'void':if(!data.reason.trim()||!f.elements.confirm.checked)throw new Error('Isi alasan dan konfirmasi pembatalan.');{const t=await api('transactions.void',{id:f.dataset.id,reason:data.reason,confirm:true});void loadRoute();transactionDetail(t);toast('Transaksi dibatalkan.');}break;
+    case 'settings':{
+      const payload={businessName:data.businessName,businessAddress:data.businessAddress,businessPhone:data.businessPhone,receiptHeader:data.receiptHeader,receiptFooter:data.receiptFooter,defaultAdminFee:Number(data.defaultAdminFee),theme:data.theme,showTariff:f.elements.showTariff.checked,showPower:f.elements.showPower.checked,showReference:f.elements.showReference.checked};
+      const file=f.elements.logoFile.files[0];if(file)payload.logo=await resizeLogo(file);else if(f.elements.removeLogo.checked)payload.logo='';
+      applySettings(await api('settings.save',payload));if($('theme-button'))$('theme-button').innerHTML=I(S.settings.theme==='dark'?'sun':'moon');await loadRoute();toast('Pengaturan disimpan.');break;
+    }
+    default:throw new Error('Formulir tidak tersedia.');
+  }
+}
+// FORM MANAGER, ACCESSIBILITY AND APP BOOTSTRAP
+function busyAction(b,on){if(on){b.disabled=true;b.setAttribute('aria-busy','true');}else if(b.isConnected){b.disabled=false;b.removeAttribute('aria-busy');}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button.btn:not(:disabled)');if(!b||!motionOK()||e.button!==0)return;const r=b.getBoundingClientRect(),wave=document.createElement('span');wave.className='press-wave';wave.setAttribute('aria-hidden','true');wave.style.left=(e.clientX-r.left)+'px';wave.style.top=(e.clientY-r.top)+'px';b.append(wave);wave.addEventListener('animationend',()=>wave.remove(),{once:true});setTimeout(()=>wave.remove(),400);},{passive:true});
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+  if(S.busy)return;
+  const localRead=['navigate','retry','page','reset-filter','toggle-password','mobile-menu','modal-close','password-modal','customer-add','customer-status','void-form','reset-draft'].includes(b.dataset.action);
+  if(!localRead){S.busy=true;busyAction(b,true);}
+  try{await dispatch(b);}catch(error){if(error.code!=='SUPERSEDED')toast(error.message||'Terjadi gangguan.',true);}finally{if(!localRead){S.busy=false;busyAction(b,false);}}
+});
+document.addEventListener('submit',async e=>{
+  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();if(S.busy)return;
+  clearTimeout(S.searchTimer);const localRead=f.dataset.form==='filter';
+  if(!localRead){S.busy=true;clearError(f);formBusy(f,true);}
+  try{await submitForm(f);}catch(error){if(error.code!=='SUPERSEDED'){if(f.isConnected)showError(f,error);else toast(error.message||'Terjadi gangguan.',true);}}finally{if(!localRead){S.busy=false;if(f.isConnected)formBusy(f,false);}}
+});
+document.addEventListener('input',e=>{
+  const form=e.target.closest('form[data-form=filter]');
+  if(form&&e.target.name==='search'&&['customers','history'].includes(form.dataset.key)){clearTimeout(S.searchTimer);S.searchTimer=setTimeout(()=>{if(form.isConnected&&S.route===form.dataset.key&&!S.busy)void submitForm(form).catch(err=>toast(err.message,true));},300);}
+  if(e.target.closest('#transaction-form')&&S.draft){readDraft();S.draft.dirty=true;updatePreview();}
+});
+document.addEventListener('keydown',e=>{
+  const root=$('modal-root');if(root.hidden)return;
+  if(e.key==='Escape'&&!S.busy){closeModal();return;}
+  if(e.key==='Tab'){
+    const nodes=[...root.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]')].filter(n=>n.getClientRects().length);
+    if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+function refreshVisible(){if(S.token&&S.user&&!S.busy&&!document.hidden&&['dashboard','customers','history','reports'].includes(S.route)&&Date.now()-S.lastSync>30000)void loadRoute({background:true,force:true});}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Prefetch.stop();else{refreshVisible();Prefetch.schedule();}});
+window.addEventListener('online',()=>{refreshVisible();Prefetch.schedule();});
+window.addEventListener('offline',()=>setSync('offline','Offline'));
+window.addEventListener('afterprint',()=>{$('print-area').innerHTML='';});
+window.addEventListener('beforeunload',e=>{if(S.route==='create'&&S.draft?.dirty){e.preventDefault();e.returnValue='';}});
+function renderRestore(message=''){
+  $('app').innerHTML=authFrame(`<div class="auth-heading"><div class="eyebrow">${message?'PEMULIHAN KONEKSI':'MEMULIHKAN SESI'}</div><h1>${message?'Koneksi belum siap.':'Menyiapkan ruang kerja.'}</h1><p class="muted" role="${message?'alert':'status'}">${E(message||'Sesi sedang diverifikasi. Tidak perlu memasukkan password lagi.')}</p></div>${message?`<div class="stack auth-form">${btn('Coba lagi','restore-retry','history','btn-primary')}${btn('Keluar dari akun','logout','logout')}</div><p class="auth-session-note">${I('info')} <span>Gangguan koneksi tidak menghapus sesi yang masih berlaku.</span></p>`:`<div class="auth-restore" role="status"><span class="auth-restore-track" aria-hidden="true"></span><span>Menghubungkan ke database…</span></div>`}`);
+}
+async function bootstrap(){
+  if(RuntimeDetector.mode==='unknown'){$('app').innerHTML=authFrame(`<div class="auth-heading"><h1>Koneksi aplikasi belum tersedia</h1><p class="muted">Periksa konfigurasi API_URL pada file index.html. Aplikasi tidak menggunakan data simulasi.</p></div>`);return;}
+  const token=S.token||storage.get();if(!token){renderLogin();return;}
+  S.token=token;S.busy=true;const restoreRoute=storage.getRoute();renderRestore();
+  try{
+    const p=bootstrapArgs(),stamps=bootstrapStamps();let result;
+    try{result=await ApiClient.request('app.bootstrap',p);}catch(e){if(e.code!=='BUSY')throw e;await new Promise(r=>setTimeout(r,350));if(S.token!==token)throw Object.assign(new Error('Sesi berubah.'),{code:'SUPERSEDED'});result=await ApiClient.request('app.bootstrap',p);}
+    if(S.token!==token)return;
+    if(!validUser(result?.user))throw new Error('Respons pemulihan sesi belum valid. Coba lagi.');
+    S.user=result.user;storeBootstrap(result,p,stamps);enterApp(restoreRoute);
+  }catch(e){
+    if(S.token!==token)return;
+    if(authRejected(e.code,'app.bootstrap'))resetAuth('Sesi berakhir atau akses ditolak. Silakan masuk kembali.');
+    else if(e.code!=='SUPERSEDED')renderRestore(e.message||'Koneksi belum tersedia. Coba lagi.');
+  }finally{S.busy=false;}
+}
+
+bootstrap();
+</script>
+</body>
+</html>
